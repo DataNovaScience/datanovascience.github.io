@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDTM Demographics (DM) | DataNovaScience</title><link rel="stylesheet" href="/css/style.css">
+</head><body><main class="wrap section"><p><a href="/#learn">DataNovaScience</a> /
+<a href="/learn/programming/clinical/">Clinical Trials</a></p><h1>SDTM Demographics (DM)</h1><p>The SDTM Demographics (DM) domain holds one record per subject. This starter uses synthetic data to check for duplicate subject identifiers before mapping. It does not implement all required DM variables or submission rules.</p>
+<h3>SAS</h3>
+<pre><code class="language-sas">proc sql;
+  select usubjid, count(*) as n
+  from mock_dm
+  group by usubjid
+  having calculated n &gt; 1;
+quit;
+</code></pre>
+<h3>R</h3>
+<pre><code class="language-r">dplyr::count(mock_dm, USUBJID) |&gt;
+  dplyr::filter(n &gt; 1)
+</code></pre>
+<h3>Python</h3>
+<pre><code class="language-python">counts = mock_dm.groupby(&quot;USUBJID&quot;, dropna=False).size()
+print(counts[counts &gt; 1])
+</code></pre>
+<p>Check missing identifiers separately before treating the input as ready for mapping.</p></main></body></html>
