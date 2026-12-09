@@ -7,6 +7,9 @@
 .style-ST-CODE{font-family:Consolas,sans-serif;font-size:13.33px;color:#E2E8F0;background-color:#173957;text-align:left}
 .style-ST-QUOTE{font-family:Aptos,sans-serif;font-size:16.00px;font-style:italic;color:#52616B;background-color:#F1F5F9;text-align:left}
 .style-ST-LABEL{font-family:Aptos,sans-serif;font-size:12.00px;font-weight:700;color:#147D80;text-align:left}
+/* Standard Markdown callouts */
+.callout{margin:1.25rem 0;padding:1rem 1.15rem;border-left:4px solid;border-radius:8px;background:#f8fafc}.callout>p:first-child{margin-top:0}.callout ul{margin:.45rem 0 .25rem;padding-left:1.5rem}.callout li{margin:.3rem 0}.callout p{line-height:1.6}.callout{font-family:Inter,"Segoe UI Symbol","Noto Sans Symbols",Arial,sans-serif}.callout>p:last-child,.callout>ul:last-child{margin-bottom:0}.callout-validation{border-color:#16845b;background:#effaf4}.callout-warning{border-color:#c88719;background:#fff8e8}.callout-note{border-color:#2878b9;background:#eff6ff}/* Symbol-friendly font fallback for checkmarks and mathematical Unicode */
+.markdown-content,.callout{font-family:Inter,"Segoe UI Symbol","Noto Sans Symbols",Arial,sans-serif}
 .person-profile{margin:2.5rem 0}.person-profile h2{margin:0 0 1.25rem;color:#173957}.profile-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}.profile-badge{margin:.4rem 0 1.25rem}.profile-link{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:.55rem;border:1px solid #dce5ec;border-radius:8px;color:#173957;text-decoration:none}.social-icon{width:1.15rem;height:1.15rem;display:block;flex:none}.profile-link:hover{border-color:#147d80;color:#147d80}.content-layout{display:flex;flex-direction:var(--layout-direction,row);gap:24px;align-items:flex-start;margin:1.5rem 0}.content-layout>.layout-item{flex:1;min-width:0}.content-layout.layout-left>.layout-item:first-child{flex:0 0 40%}.content-layout.layout-left>.layout-item:last-child{flex:1}.content-layout.layout-left .media-figure{margin:0}.content-layout.layout-left .media-figure img{width:100%!important;max-width:100%}.media-figure img{display:block;max-width:100%;height:auto}.content-layout .image-left,.content-layout .image-right{margin:0}.content-block{margin:1.4rem 0}.image-center{text-align:center;margin:1.5rem auto}.image-center img{display:block;margin:auto}.image-left,.image-right{display:flex;gap:24px;align-items:flex-start}.image-left img,.image-right img{max-width:45%;height:auto}.image-right{flex-direction:row-reverse}.image-wide img{width:100%;height:auto}.image-thumb img{max-width:180px}.image-stack img{display:block;margin:auto}figcaption{font-size:.85rem;color:#64748b;margin-top:.5rem}.badge{display:inline-block;padding:4px 10px;border-radius:20px;background:#e8f4f3;color:#147d80;font-size:.75rem;font-weight:700}.page-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.page-card{border:1px solid #dce5ec;border-radius:14px;padding:22px;background:#fff}.page-card h2,.page-card h3{margin-top:0}@media(max-width:720px){.content-layout{display:block}.image-left,.image-right{display:block}.image-left img,.image-right img{max-width:100%;margin-bottom:14px}}</style><script src="/js/main.js" defer></script></head><body><header class="site-header"><nav class="wrap nav-shell" aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/ASSET0001_biostattools-logo.svg" alt="BiostatTools"></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="/biostatistics/">Biostatistics</a><a href="/programming/">Programming</a><a href="/tools/">Tools</a><a href="/resources/">Resources</a><a href="/about/">About</a></div></nav></header><main class="wrap section"><h1 class="page-title">Understanding Percentages and Frequencies</h1><p class="lead">Start with the foundations of statistical data and learn how to interpret and validate descriptive statistics in clinical trials.</p><div class="style-ST-BODY"><h1>Module 2: Percentages, Frequencies and Categorical Data</h1>
 <h2>Learning objectives</h2>
 <p>By the end of this module, you should be able to:</p>
@@ -24,7 +27,7 @@ percentages.</li>
 clinical trial table.</li>
 </ul>
 <hr>
-<h2>1. What are categorical data?</h2>
+<h2>What are categorical data?</h2>
 <p>In statistics, data can describe a measurement or place an observation
 into a group.</p>
 <p><strong>Numerical data</strong> are values that can be measured or counted, such as
@@ -33,16 +36,45 @@ age, weight, height or blood pressure.</p>
 treatment group, disease severity or whether a subject experienced an
 adverse event.</p>
 <p>Examples from a clinical trial:</p>
-<p>Variable                   Example values            Type</p>
-<hr>
-<p>Age                        24, 35, 61 years          Numerical
-Treatment                  Placebo, Drug A, Drug B   Categorical
-Sex                        Male, Female              Categorical
-Disease severity           Mild, Moderate, Severe    Categorical
-Number of adverse events   0, 1, 2, 3                Count</p>
+<table>
+<thead>
+<tr>
+  <th>Variable</th>
+  <th>Example values</th>
+  <th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Age</td>
+  <td>24, 35, 61 years</td>
+  <td>Numerical</td>
+</tr>
+<tr>
+  <td>Treatment</td>
+  <td>Placebo, Drug A, Drug B</td>
+  <td>Categorical</td>
+</tr>
+<tr>
+  <td>Sex</td>
+  <td>Male, Female</td>
+  <td>Categorical</td>
+</tr>
+<tr>
+  <td>Disease severity</td>
+  <td>Mild, Moderate, Severe</td>
+  <td>Categorical</td>
+</tr>
+<tr>
+  <td>Number of adverse events</td>
+  <td>0, 1, 2, 3</td>
+  <td>Count</td>
+</tr>
+</tbody>
+</table>
 <p>Categorical variables are often summarized using the number of subjects
 in each category and the percentage of subjects in that category.</p>
-<h2>2. Count and frequency</h2>
+<h2>Count and frequency</h2>
 <p>A <strong>count</strong> is the number of observations or subjects belonging to a
 category.</p>
 <p><strong>Frequency</strong> is another term used for how often a value or category
@@ -50,11 +82,28 @@ occurs. In a frequency table, it commonly means the count for each
 category.</p>
 <h3>Example</h3>
 <p>Suppose a study has 20 subjects:</p>
-<p>Sex        Number of subjects</p>
-<hr>
-<p>Male                       12
-Female                      8
-Total                      20</p>
+<table>
+<thead>
+<tr>
+  <th>Sex</th>
+  <th>Number of subjects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Male</td>
+  <td>12</td>
+</tr>
+<tr>
+  <td>Female</td>
+  <td>8</td>
+</tr>
+<tr>
+  <td>Total</td>
+  <td>20</td>
+</tr>
+</tbody>
+</table>
 <p>The count for Male is 12. The count for Female is 8. The total count is
 20.</p>
 <p>The count answers:</p>
@@ -64,12 +113,10 @@ Total                      20</p>
 <p>A count alone does not always show how large a category is relative to
 the group being summarized. For that, we calculate a proportion or
 percentage.</p>
-<h2>3. Proportion</h2>
+<h2>Proportion</h2>
 <p>A <strong>proportion</strong> is the part of the total represented by a category.</p>
 <p>Formula:</p>
-<p>[ <code>\text{Proportion}</code>{=tex} =
-<code>\frac{\text{Number in the category}}{\text{Total number in the group}}</code>{=tex}
-]</p>
+<p><strong>Proportion = Number in the category ÷ Total number in the group</strong></p>
 <p>For the example above:</p>
 <ul>
 <li>Male proportion = 12 / 20 = 0.60</li>
@@ -77,36 +124,77 @@ percentage.</p>
 </ul>
 <p>A proportion is between 0 and 1 when the numerator is part of the
 denominator.</p>
-<h2>4. Percentage</h2>
+<h2>Percentage</h2>
 <p>A <strong>percentage</strong> expresses a proportion out of 100.</p>
 <p>Formula:</p>
-<p>[ <code>\text{Percentage}</code>{=tex} =
-<code>\frac{\text{Number in the category}}{\text{Denominator}}</code>{=tex}
-<code>\times 100</code>{=tex} ]</p>
+<p><strong>Percentage = (Number in the category ÷ Denominator) × 100</strong></p>
 <p>Using the same example:</p>
 <ul>
 <li>Male = (12 / 20) × 100 = 60%</li>
 <li>Female = (8 / 20) × 100 = 40%</li>
 </ul>
-<p>Sex         n   Percentage</p>
-<hr>
-<p>Male       12          60%
-Female      8          40%
-Total      20         100%</p>
+<table>
+<thead>
+<tr>
+  <th>Sex</th>
+  <th>n</th>
+  <th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Male</td>
+  <td>12</td>
+  <td>60%</td>
+</tr>
+<tr>
+  <td>Female</td>
+  <td>8</td>
+  <td>40%</td>
+</tr>
+<tr>
+  <td>Total</td>
+  <td>20</td>
+  <td>100%</td>
+</tr>
+</tbody>
+</table>
 <p>The count tells us the number of subjects. The percentage tells us the
 relative size of the category within the selected denominator.</p>
 <h3>Why use percentages?</h3>
 <p>Consider two studies:</p>
-<p>Study       Male subjects   Total subjects   Male percentage</p>
-<hr>
-<p>Study A                12               20               60%
-Study B                60              100               60%</p>
+<table>
+<thead>
+<tr>
+  <th>Study</th>
+  <th>Male subjects</th>
+  <th>Total subjects</th>
+  <th>Male percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Study A</td>
+  <td>12</td>
+  <td>20</td>
+  <td>60%</td>
+</tr>
+<tr>
+  <td>Study B</td>
+  <td>60</td>
+  <td>100</td>
+  <td>60%</td>
+</tr>
+</tbody>
+</table>
 <p>The counts are different, but the proportion of male subjects is the
 same. Percentages make it easier to compare the relative distribution
 between groups of different sizes.</p>
 <p>A percentage should always be interpreted together with its denominator
 and the population from which that denominator was obtained.</p>
-<h2>5. Understanding the denominator</h2>
+<aside class="callout callout-note">Always identify the denominator and analysis population before interpreting a percentage.<p></p>
+</aside>
+<h2>Understanding the denominator</h2>
 <p>The <strong>denominator</strong> is the total number used as the base for the
 percentage calculation. Selecting the correct denominator is essential.</p>
 <p>The same numerator can produce different percentages when different
@@ -130,14 +218,42 @@ denominators are used.</p>
 <li>Male = 28 / 46 × 100 = 60.9%</li>
 <li>Female = 18 / 46 × 100 = 39.1%</li>
 </ul>
-<hr>
-<p>Sex                         Count % of all subjects     % of subjects
-(N=50)   with data (N=46)</p>
-<hr>
-<p>Male                           28              56.0%              60.9%</p>
-<p>Female                         18              36.0%              39.1%</p>
-<p>Missing                         4               8.0%     Not applicable</p>
-<h2>Total                          50             100.0%             100.0%</h2>
+<table>
+<thead>
+<tr>
+  <th>Sex</th>
+  <th>Count</th>
+  <th>% of all subjects (N=50)</th>
+  <th>% of subjects with data (N=46)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Male</td>
+  <td>28</td>
+  <td>56.0%</td>
+  <td>60.9%</td>
+</tr>
+<tr>
+  <td>Female</td>
+  <td>18</td>
+  <td>36.0%</td>
+  <td>39.1%</td>
+</tr>
+<tr>
+  <td>Missing</td>
+  <td>4</td>
+  <td>8.0%</td>
+  <td>Not applicable</td>
+</tr>
+<tr>
+  <td>Total</td>
+  <td>50</td>
+  <td>100.0%</td>
+  <td>100.0%</td>
+</tr>
+</tbody>
+</table>
 <p>Neither denominator should be selected automatically. The appropriate
 denominator depends on the table's purpose, the statistical analysis
 plan (SAP), the table specification and the convention defined for the
@@ -145,7 +261,7 @@ output.</p>
 <p><strong>Interpretation:</strong> If percentages are calculated among subjects with
 non-missing data, the table should make the denominator clear.
 Otherwise, a reader may assume the percentages use all subjects.</p>
-<h2>6. Percentages in clinical trial tables</h2>
+<h2>Percentages in clinical trial tables</h2>
 <p>Categorical data are commonly presented as <code>n (%)</code> in clinical trial
 tables.</p>
 <p>For example, a demographic table may show the number and percentage of
@@ -155,11 +271,32 @@ percentage of subjects who experienced at least one event in a
 particular category.</p>
 <p>A typical table may look like this:</p>
 <h3>Example: Sex by treatment group</h3>
-<p>Category     Placebo (N=40)   Drug A (N=42)</p>
-<hr>
-<p>Male             22 (55.0%)      24 (57.1%)
-Female           18 (45.0%)      18 (42.9%)
-Total           40 (100.0%)     42 (100.0%)</p>
+<table>
+<thead>
+<tr>
+  <th>Category</th>
+  <th>Placebo (N=40)</th>
+  <th>Drug A (N=42)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Male</td>
+  <td>22 (55.0%)</td>
+  <td>24 (57.1%)</td>
+</tr>
+<tr>
+  <td>Female</td>
+  <td>18 (45.0%)</td>
+  <td>18 (42.9%)</td>
+</tr>
+<tr>
+  <td>Total</td>
+  <td>40 (100.0%)</td>
+  <td>42 (100.0%)</td>
+</tr>
+</tbody>
+</table>
 <p>Here:</p>
 <ul>
 <li><code>N</code> in the column heading represents the treatment-group total.</li>
@@ -168,9 +305,11 @@ Total           40 (100.0%)     42 (100.0%)</p>
 denominator.</li>
 <li>Each treatment group has its own denominator.</li>
 </ul>
+<aside class="callout callout-note"><strong>Abbreviations:</strong> N = treatment-group population; n = number of subjects in the category; % = percentage of the specified denominator.<p></p>
+</aside>
 <p>Do not calculate the percentage across both treatment groups unless the
 table specification explicitly requires an overall denominator.</p>
-<h2>7. Comparing categories between treatment groups</h2>
+<h2>Comparing categories between treatment groups</h2>
 <p>Percentages help readers compare the distribution of categorical
 characteristics across treatment groups.</p>
 <p>In the example above:</p>
@@ -184,7 +323,7 @@ distributions are similar in these groups.</p>
 statistically equivalent or that a treatment has an effect.
 Interpretation must consider the study design, sample size, analysis
 plan and, where appropriate, inferential analyses.</p>
-<h2>8. Categories, subtotals and overlapping categories</h2>
+<h2>Categories, subtotals and overlapping categories</h2>
 <p>Not every categorical table has categories that are mutually exclusive.</p>
 <p><strong>Mutually exclusive categories</strong> mean each subject can contribute to
 only one category within the variable. For example, a subject is
@@ -204,6 +343,8 @@ preferred terms or have multiple medical history conditions.</p>
 </ul>
 <p>This is not automatically an error. The table title, footnotes and table
 specification should explain the counting method.</p>
+<aside class="callout callout-note">When categories overlap, row counts and percentages may add to more than the total number of subjects or 100%.<p></p>
+</aside>
 <h3>Important distinction: subjects versus events</h3>
 <p>For adverse event summaries, a table may report:</p>
 <ul>
@@ -214,7 +355,7 @@ specification should explain the counting method.</p>
 events. A subject-incidence percentage generally uses the number of
 subjects with at least one event in the numerator, not the total number
 of events.</p>
-<h2>9. Why percentages may not add to exactly 100%</h2>
+<h2>Why percentages may not add to exactly 100%</h2>
 <p>Percentages are often rounded for presentation.</p>
 <p>For example, three categories may have unrounded percentages:</p>
 <ul>
@@ -233,15 +374,17 @@ of events.</p>
 <p>A small difference caused by rounding is generally expected. A larger
 difference should be investigated.</p>
 <p>Before concluding that a table is incorrect, check:</p>
-<ol>
+<aside class="callout callout-validation"><p></p>
+<ul>
 <li>Whether categories are mutually exclusive.</li>
 <li>Whether all possible categories are displayed.</li>
 <li>Whether missing or unknown values are included.</li>
 <li>Whether the same denominator is used for every row.</li>
 <li>Whether percentages are rounded.</li>
 <li>Whether subjects can contribute to multiple rows.</li>
-</ol>
-<h2>10. Missing, unknown and not reported categories</h2>
+</ul>
+</aside>
+<h2>Missing, unknown and not reported categories</h2>
 <p>Missing information needs deliberate handling.</p>
 <p>Depending on the variable and table specification, missing values may
 be:</p>
@@ -257,15 +400,37 @@ must follow the SAP, table specification and applicable reporting
 conventions.</p>
 <p>Do not assume that missing values should always be excluded or always be
 included.</p>
-<h2>11. Practical worked example</h2>
+<aside class="callout callout-warning">⚠ Do not choose a denominator based on convenience. Follow the SAP, table specification and applicable reporting conventions.<p></p>
+</aside>
+<h2>Practical worked example</h2>
 <p>Suppose a clinical trial has 30 subjects in a treatment group. Their
 disease severity at baseline is:</p>
-<p>Severity     Number of subjects</p>
-<hr>
-<p>Mild                          9
-Moderate                     15
-Severe                        6
-Total                        30</p>
+<table>
+<thead>
+<tr>
+  <th>Severity</th>
+  <th>Number of subjects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Mild</td>
+  <td>9</td>
+</tr>
+<tr>
+  <td>Moderate</td>
+  <td>15</td>
+</tr>
+<tr>
+  <td>Severe</td>
+  <td>6</td>
+</tr>
+<tr>
+  <td>Total</td>
+  <td>30</td>
+</tr>
+</tbody>
+</table>
 <p>Calculate the percentage for each category.</p>
 <ul>
 <li>Mild = 9 / 30 × 100 = 30%</li>
@@ -273,12 +438,37 @@ Total                        30</p>
 <li>Severe = 6 / 30 × 100 = 20%</li>
 </ul>
 <h3>Summary table</h3>
-<p>Severity      n       %</p>
-<hr>
-<p>Mild          9    30.0%
-Moderate     15    50.0%
-Severe        6    20.0%
-Total        30   100.0%</p>
+<table>
+<thead>
+<tr>
+  <th>Severity</th>
+  <th>n</th>
+  <th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Mild</td>
+  <td>9</td>
+  <td>30.0%</td>
+</tr>
+<tr>
+  <td>Moderate</td>
+  <td>15</td>
+  <td>50.0%</td>
+</tr>
+<tr>
+  <td>Severe</td>
+  <td>6</td>
+  <td>20.0%</td>
+</tr>
+<tr>
+  <td>Total</td>
+  <td>30</td>
+  <td>100.0%</td>
+</tr>
+</tbody>
+</table>
 <h3>Interpretation</h3>
 <ul>
 <li>Half of the subjects (50%) had Moderate disease severity at
@@ -290,96 +480,130 @@ baseline.</li>
 <p>This is a descriptive summary. It describes the distribution in the
 observed group; it does not by itself explain why subjects have a
 particular severity or establish a treatment effect.</p>
-<h2>12. How to validate counts and percentages</h2>
+<h2>How to validate counts and percentages</h2>
 <p>Validation should be performed at both the subject-data level and the
 summary-table level.</p>
 <h3>A. Validate the denominator</h3>
+<ul>
+<li>Check whether the denominator is fixed for the whole column or
+varies by row, as specified.</li>
+</ul>
+<aside class="callout callout-validation"><p></p>
 <ul>
 <li>Confirm the treatment group and analysis population.</li>
 <li>Confirm the number of subjects expected in the table.</li>
 <li>Confirm whether the denominator is all subjects or only subjects
 with non-missing data.</li>
-<li>Check whether the denominator is fixed for the whole column or
-varies by row, as specified.</li>
 </ul>
+</aside>
 <h3>B. Validate category counts</h3>
+<ul>
+<li>Check whether the table counts unique subjects or events.</li>
+<li>Check whether a subject can contribute to more than one category.</li>
+</ul>
+<aside class="callout callout-validation"><p></p>
 <ul>
 <li>Independently count subjects in each category.</li>
 <li>Confirm category assignment and handling of missing, unknown or
 unclassified values.</li>
-<li>Check whether the table counts unique subjects or events.</li>
-<li>Check whether a subject can contribute to more than one category.</li>
 </ul>
+</aside>
 <h3>C. Recalculate percentages</h3>
 <p>For every row, independently calculate:</p>
-<p>[ <code>\text{Percentage}</code>{=tex} = <code>\frac{n}{N}</code>{=tex} <code>\times 100</code>{=tex} ]</p>
+<p><strong>Percentage = (n ÷ N) × 100</strong></p>
 <p>Compare the unrounded result with the displayed percentage using the
 required rounding convention.</p>
 <h3>D. Check totals</h3>
 <p>For mutually exclusive and exhaustive categories:</p>
-<p>[ <code>\sum </code>{=tex}n = N ]</p>
+<p><strong>Sum of category counts (n) = N</strong></p>
 <p>The unrounded percentages should sum to 100%.</p>
 <p>If they do not, investigate missing categories, denominator differences,
 overlapping categories and data selection rules before deciding whether
 there is an error.</p>
 <h3>E. Check presentation</h3>
 <ul>
-<li>Confirm that column headings show the correct treatment-group N.</li>
-<li>Confirm that counts and percentages are displayed in the required
-format.</li>
 <li>Confirm decimal places and rounding.</li>
 <li>Confirm footnotes explain special denominators or overlapping
 categories.</li>
 <li>Confirm that the table matches the SAP and approved table
 specification.</li>
 </ul>
-<h2>13. Common programming and statistical mistakes</h2>
-<hr>
-<p>Mistake                             Why it matters</p>
-<hr>
-<p>Using the overall study N instead   Produces incorrect
-of treatment-group N                treatment-specific percentages</p>
-<p>Including missing values in the     Changes the percentage
-denominator without applying the<br>
-specified rule</p>
-<p>Excluding missing values when they  Changes the percentage
-should be included</p>
-<p>Counting events instead of unique   Can inflate subject-incidence
-subjects                            counts</p>
-<p>Assuming all row percentages must   Incorrect for overlapping
-total 100%                          categories</p>
-<p>Comparing percentages without       Can lead to misleading
-checking denominators               interpretation</p>
-<p>Rounding before calculating         Can introduce avoidable rounding
-differences</p>
-<h2>Omitting unknown or unclassified    May make the distribution appear
-categories                          incomplete</h2>
-<h2>14. Knowledge check</h2>
+<aside class="callout callout-validation"><p></p>
+<ul>
+<li>Confirm that column headings show the correct treatment-group N.</li>
+<li>Confirm that counts and percentages are displayed in the required
+format.</li>
+</ul>
+</aside>
+<h2>Common programming and statistical mistakes</h2>
+<table>
+<thead>
+<tr>
+  <th>Mistake</th>
+  <th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Using the overall study N instead of treatment-group N</td>
+  <td>Produces incorrect treatment-specific percentages</td>
+</tr>
+<tr>
+  <td>Including missing values in the denominator without applying the specified rule</td>
+  <td>Changes the percentage</td>
+</tr>
+<tr>
+  <td>Excluding missing values when they should be included</td>
+  <td>Changes the percentage</td>
+</tr>
+<tr>
+  <td>Counting events instead of unique subjects</td>
+  <td>Can inflate subject-incidence counts</td>
+</tr>
+<tr>
+  <td>Assuming all row percentages must total 100%</td>
+  <td>Incorrect for overlapping categories</td>
+</tr>
+<tr>
+  <td>Comparing percentages without checking denominators</td>
+  <td>Can lead to misleading interpretation</td>
+</tr>
+<tr>
+  <td>Rounding before calculating</td>
+  <td>Can introduce avoidable rounding differences</td>
+</tr>
+<tr>
+  <td>Omitting unknown or unclassified categories</td>
+  <td>May make the distribution appear incomplete</td>
+</tr>
+</tbody>
+</table>
+<h2>Knowledge check</h2>
 <p>Try answering these questions before reviewing the explanations.</p>
-<h3>Question 1</h3>
+<h3>Knowledge-check question</h3>
 <p>A treatment group has 80 subjects, of whom 32 are Male. What is the
 percentage of Male subjects?</p>
 <p><strong>Answer:</strong> (32 / 80) × 100 = 40%.</p>
-<h3>Question 2</h3>
+<h3>Knowledge-check question</h3>
 <p>A table reports 45 subjects (60%). What is the denominator?</p>
 <p><strong>Answer:</strong> 45 / 0.60 = 75 subjects, assuming the percentage is based on
 that denominator and is not materially affected by rounding.</p>
-<h3>Question 3</h3>
+<h3>Knowledge-check question</h3>
 <p>Why might percentages total 99.9% instead of 100%?</p>
 <p><strong>Answer:</strong> Rounding of individual category percentages may cause a
 small difference in the displayed total.</p>
-<h3>Question 4</h3>
+<h3>Knowledge-check question</h3>
 <p>Can the percentages in an adverse event table total more than 100%?</p>
 <p><strong>Answer:</strong> Yes. If subjects can experience events in multiple
 categories and appear in multiple rows, the percentages may exceed 100%.</p>
-<h3>Question 5</h3>
+<h3>Knowledge-check question</h3>
 <p>A group has 50 subjects, but only 45 have recorded disease severity.
 Should the denominator be 50 or 45?</p>
 <p><strong>Answer:</strong> It depends on the table's specified denominator rule. Check
 the SAP and table specification. The denominator must be clearly
 understood and consistently applied.</p>
 <hr>
-<h2>15. Key takeaways</h2>
+<h2>Key takeaways</h2>
 <ul>
 <li>A count tells us how many observations belong to a category.</li>
 <li>A proportion expresses the category count relative to a denominator.</li>
@@ -393,7 +617,7 @@ counts, denominator, calculation and presentation.</li>
 <li>Descriptive percentages do not, by themselves, establish statistical
 significance or clinical importance.</li>
 </ul>
-<h2>16. Further learning</h2>
+<h2>Further learning</h2>
 <p>The next module can build on these concepts by introducing statistical
 inference, including population versus sample, standard error,
 confidence intervals, hypothesis testing and p-values.</p>
