@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="title desc">
+<title id="title">Three ways to describe the centre and range</title><desc id="desc">Minimum and maximum show the endpoints; mean and median describe the centre</desc>
+<rect width="1200" height="410" rx="24" fill="#ffffff"/>
+<text x="40" y="58" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#173957">Three ways to describe the centre and range</text>
+<text x="40" y="101" font-family="Arial, sans-serif" font-size="20" fill="#526575">Minimum and maximum show the endpoints; mean and median describe the centre</text>
+<rect x="38.0" y="150" width="264.5" height="150" rx="18" fill="#f2f7fb" stroke="#d4e1eb" stroke-width="2"/>
+<text x="170.2" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#173957">MINIMUM</text>
+<text x="170.2" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#526575">Lowest observed value</text><path d="M 307.5 225 h 12 m -5 -6 l 6 6 -6 6" stroke="#168c8c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="324.5" y="150" width="264.5" height="150" rx="18" fill="#f2f7fb" stroke="#d4e1eb" stroke-width="2"/>
+<text x="456.8" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#173957">MEAN</text>
+<text x="456.8" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#526575">Arithmetic average</text><path d="M 594.0 225 h 12 m -5 -6 l 6 6 -6 6" stroke="#168c8c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="611.0" y="150" width="264.5" height="150" rx="18" fill="#f2f7fb" stroke="#d4e1eb" stroke-width="2"/>
+<text x="743.2" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#173957">MEDIAN</text>
+<text x="743.2" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#526575">Middle ordered value</text><path d="M 880.5 225 h 12 m -5 -6 l 6 6 -6 6" stroke="#168c8c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="897.5" y="150" width="264.5" height="150" rx="18" fill="#f2f7fb" stroke="#d4e1eb" stroke-width="2"/>
+<text x="1029.8" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#173957">MAXIMUM</text>
+<text x="1029.8" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#526575">Highest observed value</text>
+<text x="40" y="360" font-family="Arial, sans-serif" font-size="19" fill="#526575">Each statistic answers a different question about the same data.</text>
+</svg>
