@@ -1,0 +1,426 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Start with the foundations of statistical data and learn how to interpret and validate descriptive statistics in clinical trials."><title>Understanding Data and Descriptive Statistics | BiostatTools</title><link rel="icon" type="image/svg+xml" href="/assets/ASSET0002_favicon.svg"><link rel="stylesheet" href="/css/style.css"><style>.style-ST-H1{font-family:Aptos Display,sans-serif;font-size:40.00px;font-weight:700;color:#173957;text-align:left}
+.style-ST-H2{font-family:Aptos Display,sans-serif;font-size:29.33px;font-weight:700;color:#173957;text-align:left}
+.style-ST-H3{font-family:Aptos,sans-serif;font-size:22.67px;font-weight:700;color:#147D80;text-align:left}
+.style-ST-BODY{font-family:Aptos,sans-serif;font-size:16.00px;color:#52616B;text-align:left}
+.style-ST-EMPHASIS{font-family:Aptos,sans-serif;font-size:16.00px;font-weight:700;color:#147D80;background-color:#E8F4F3;text-align:left}
+.style-ST-CAPTION{font-family:Aptos,sans-serif;font-size:13.33px;font-style:italic;color:#64748B;text-align:center}
+.style-ST-CODE{font-family:Consolas,sans-serif;font-size:13.33px;color:#E2E8F0;background-color:#173957;text-align:left}
+.style-ST-QUOTE{font-family:Aptos,sans-serif;font-size:16.00px;font-style:italic;color:#52616B;background-color:#F1F5F9;text-align:left}
+.style-ST-LABEL{font-family:Aptos,sans-serif;font-size:12.00px;font-weight:700;color:#147D80;text-align:left}
+.person-profile{margin:2.5rem 0}.person-profile h2{margin:0 0 1.25rem;color:#173957}.profile-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}.profile-badge{margin:.4rem 0 1.25rem}.profile-link{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:.55rem;border:1px solid #dce5ec;border-radius:8px;color:#173957;text-decoration:none}.social-icon{width:1.15rem;height:1.15rem;display:block;flex:none}.profile-link:hover{border-color:#147d80;color:#147d80}.content-layout{display:flex;flex-direction:var(--layout-direction,row);gap:24px;align-items:flex-start;margin:1.5rem 0}.content-layout>.layout-item{flex:1;min-width:0}.content-layout.layout-left>.layout-item:first-child{flex:0 0 40%}.content-layout.layout-left>.layout-item:last-child{flex:1}.content-layout.layout-left .media-figure{margin:0}.content-layout.layout-left .media-figure img{width:100%!important;max-width:100%}.media-figure img{display:block;max-width:100%;height:auto}.content-layout .image-left,.content-layout .image-right{margin:0}.content-block{margin:1.4rem 0}.image-center{text-align:center;margin:1.5rem auto}.image-center img{display:block;margin:auto}.image-left,.image-right{display:flex;gap:24px;align-items:flex-start}.image-left img,.image-right img{max-width:45%;height:auto}.image-right{flex-direction:row-reverse}.image-wide img{width:100%;height:auto}.image-thumb img{max-width:180px}.image-stack img{display:block;margin:auto}figcaption{font-size:.85rem;color:#64748b;margin-top:.5rem}.badge{display:inline-block;padding:4px 10px;border-radius:20px;background:#e8f4f3;color:#147d80;font-size:.75rem;font-weight:700}.page-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.page-card{border:1px solid #dce5ec;border-radius:14px;padding:22px;background:#fff}.page-card h2,.page-card h3{margin-top:0}@media(max-width:720px){.content-layout{display:block}.image-left,.image-right{display:block}.image-left img,.image-right img{max-width:100%;margin-bottom:14px}}</style><script src="/js/main.js" defer></script></head><body><header class="site-header"><nav class="wrap nav-shell" aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/ASSET0001_biostattools-logo.svg" alt="BiostatTools"></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="/biostatistics/">Biostatistics</a><a href="/programming/">Programming</a><a href="/tools/">Tools</a><a href="/resources/">Resources</a><a href="/about/">About</a></div></nav></header><main class="wrap section"><h1 class="page-title">Understanding Data and Descriptive Statistics</h1><p class="lead">Start with the foundations of statistical data and learn how to interpret and validate descriptive statistics in clinical trials.</p><div class="style-ST-BODY"><h1>Module 1: Understanding Data and Descriptive Statistics</h1>
+<p><strong>Section:</strong> Biostatistics<br>
+<strong>Level:</strong> Beginner<br>
+<strong>Purpose:</strong> Learn how to describe a dataset, understand what common summary statistics tell us, interpret them in clinical-trial tables, and perform basic validation.</p>
+<hr>
+<h2>Learning objectives</h2>
+<p>By the end of this module, you should be able to:</p>
+<ul>
+<li>Explain the difference between a population, a sample, an observation and a variable.</li>
+<li>Explain why clinical-trial tables show statistics such as N, mean, standard deviation, median, minimum and maximum.</li>
+<li>Interpret each statistic in plain language rather than simply reading its value.</li>
+<li>Recognise when the mean may not represent a typical observation well.</li>
+<li>Explain variability, quartiles, percentiles, distributions and outliers.</li>
+<li>Perform basic independent checks on descriptive statistics.</li>
+</ul>
+<h2>1. Why do we need statistics?</h2>
+<p>Imagine a clinical study has 250 participants. Each participant may have an age, weight, height, blood pressure, laboratory measurements and other characteristics.</p>
+<p>Looking at 250 individual records one by one makes it difficult to understand the overall study population. Statistics help us condense the data into a smaller set of meaningful numbers so that we can understand and communicate the important characteristics.</p>
+<p>For example, instead of listing the age of every participant in a baseline table, we may present:</p>
+<ul>
+<li>Number of participants with a non-missing age (N)</li>
+<li>Mean age</li>
+<li>Standard deviation (SD)</li>
+<li>Median age</li>
+<li>Minimum age</li>
+<li>Maximum age</li>
+</ul>
+<p>These values describe different aspects of the same data. No single statistic tells us everything.</p>
+<h3>1.1 Population and sample</h3>
+<ul>
+<li><strong>Population:</strong> The complete group that a study or research question is interested in.</li>
+<li><strong>Sample:</strong> The subset of that population from which data are actually collected and analysed.</li>
+</ul>
+<p>In a clinical trial, the enrolled participants are generally a sample from a broader patient population. We describe the participants in the study and, when appropriate, use statistical methods to make inferences beyond the study sample.</p>
+<h3>1.2 Observation and variable</h3>
+<ul>
+<li><strong>Observation:</strong> One unit or record being studied. In many clinical-trial analyses, this is a participant at a particular analysis level or visit.</li>
+<li><strong>Variable:</strong> A characteristic measured or recorded for an observation, such as age, sex, weight or a laboratory result.</li>
+</ul>
+<p>For example:</p>
+<table>
+<thead>
+<tr>
+  <th>Subject</th>
+  <th>Age</th>
+  <th>Sex</th>
+  <th>Weight (kg)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>001</td>
+  <td>42</td>
+  <td>Female</td>
+  <td>61.5</td>
+</tr>
+<tr>
+  <td>002</td>
+  <td>55</td>
+  <td>Male</td>
+  <td>78.0</td>
+</tr>
+<tr>
+  <td>003</td>
+  <td>36</td>
+  <td>Female</td>
+  <td>58.2</td>
+</tr>
+<tr>
+  <td>004</td>
+  <td>49</td>
+  <td>Male</td>
+  <td>83.1</td>
+</tr>
+<tr>
+  <td>005</td>
+  <td>44</td>
+  <td>Female</td>
+  <td>66.4</td>
+</tr>
+</tbody>
+</table>
+<p>Each row represents a participant, and Age, Sex and Weight are variables.</p>
+<h3>1.3 Numerical and categorical variables</h3>
+<p><strong>Numerical variables</strong> represent quantities that can be measured or counted. Examples include age, weight, blood pressure and laboratory values. They may be continuous (weight) or discrete (number of events).</p>
+<p><strong>Categorical variables</strong> represent groups or labels. Examples include sex, treatment group, disease stage and adverse-event relationship. Counts and percentages are commonly used to summarise categorical variables.</p>
+<p>This distinction matters because the appropriate summary depends on the type of variable. Calculating a mean for a treatment-group label, for example, would not be meaningful.</p>
+<h2>2. Number of observations (N)</h2>
+<p>Before interpreting a statistic, understand how many observations contributed to it.</p>
+<p><strong>N</strong> usually represents the number of non-missing observations used for that particular calculation. It is not automatically the total number of participants enrolled in the study.</p>
+<p>For example, if 100 participants are in a treatment group but only 96 have a recorded baseline weight, the baseline weight summary may use N = 96.</p>
+<p>Always check:</p>
+<ul>
+<li>Which analysis population is being summarised (for example, Safety or Full Analysis Set).</li>
+<li>Which participants meet the table's inclusion criteria.</li>
+<li>Whether the value is based on all participants or only those with non-missing measurements.</li>
+<li>Whether N changes across parameters or visits because of missing data.</li>
+</ul>
+<p>A statistic without its corresponding N can be misleading. Two treatment groups may have similar means but very different amounts of available data.</p>
+<h2>3. Minimum and maximum</h2>
+<p>The <strong>minimum</strong> is the smallest observed value. The <strong>maximum</strong> is the largest observed value.</p>
+<p>Consider the following participant ages:</p>
+<p><code>20, 22, 24, 26, 58</code></p>
+<ul>
+<li>Minimum = 20 years</li>
+<li>Maximum = 58 years</li>
+</ul>
+<h3>What do they tell us?</h3>
+<p>Minimum and maximum show the observed endpoints of the data. They help us understand the span of values and can highlight unusually low or high observations that may need review.</p>
+<p>In a clinical-trial laboratory table, for example, a very high maximum value may prompt us to review the participant's result, units, visit, medical context and source data.</p>
+<h3>What do they not tell us?</h3>
+<p>Minimum and maximum do not tell us how most participants' values are distributed. They also do not prove that an extreme value is an error. An extreme value may be genuine and clinically important.</p>
+<h3>Validation checks</h3>
+<ol>
+<li>Confirm that the correct analysis population and records were selected.</li>
+<li>Recalculate the minimum and maximum from the eligible non-missing observations.</li>
+<li>Trace the extreme values back to the participant-level records.</li>
+<li>Check units, decimal placement, data type, visit selection and duplicate records.</li>
+<li>Do not remove an extreme value solely because it looks unusual; follow the study's data review and analysis rules.</li>
+</ol>
+<h2>4. Mean (arithmetic average)</h2>
+<p>The <strong>mean</strong> is calculated by adding all observed values and dividing by the number of observations.</p>
+<p>[
+\text{Mean} = \frac{\text{Sum of observed values}}{N}
+]</p>
+<p>Using the ages <code>20, 22, 24, 26, 58</code>:</p>
+<p>[
+\text{Mean} = \frac{20+22+24+26+58}{5} = 30
+]</p>
+<p>The mean age is 30 years.</p>
+<h3>What does the mean tell us?</h3>
+<p>The mean gives the arithmetic average of the observations. It is useful for describing the overall level of a numerical measurement and is commonly used when the distribution is reasonably symmetric and the mean is an appropriate summary.</p>
+<p>For example, a mean baseline weight of 70 kg indicates that the sum of the observed weights divided by the number of participants with available weight data is 70 kg.</p>
+<h3>Why can the mean be misleading?</h3>
+<p>The mean is affected by every observation, including unusually high or low values. In our age example, four participants are between 20 and 26 years, but one participant is 58. That high value pulls the mean upwards to 30.</p>
+<p>The mean does not mean that a participant actually had an age of 30, nor does it tell us how many participants were close to 30.</p>
+<h3>Why is mean displayed in clinical-trial tables?</h3>
+<p>Mean is a familiar summary of the average level of a measurement. It is often displayed with SD to show both the average and the spread of the observations. It may be useful for baseline characteristics and for measurements where a mean-based summary is appropriate.</p>
+<h3>Validation checks</h3>
+<ol>
+<li>Confirm the analysis population, parameter, visit and records included.</li>
+<li>Confirm N is the number of eligible non-missing observations.</li>
+<li>Recalculate the sum and divide by N.</li>
+<li>Check that missing values are not treated as zero unless the analysis specification explicitly requires it.</li>
+<li>Check units, rounding and displayed precision.</li>
+<li>Investigate unexpectedly large differences between treatment groups or visits; do not assume a difference is an error.</li>
+</ol>
+<h2>5. Median</h2>
+<p>The <strong>median</strong> is the middle value after observations are arranged in ascending order.</p>
+<p>For an odd number of observations, it is the middle observation. For an even number of observations, it is generally calculated as the average of the two middle observations.</p>
+<p>Example with five ages:</p>
+<p><code>20, 22, 24, 26, 58</code></p>
+<p>The middle value is 24, so the median is 24 years.</p>
+<p>Example with six values:</p>
+<p><code>20, 22, 24, 26, 30, 58</code></p>
+<p>The two middle values are 24 and 26. The median is <code>(24 + 26) / 2 = 25</code>.</p>
+<h3>What does the median tell us?</h3>
+<p>The median identifies the centre of the ordered data. Approximately half of the observations are at or below the median and approximately half are at or above it (allowing for ties and the even-number calculation).</p>
+<p>Unlike the mean, the median is less affected by extreme observations. This makes it useful when data are skewed or contain unusually high or low values.</p>
+<p>In the five-age example, the mean is 30 but the median is 24. The difference suggests that the high age of 58 has pulled the mean upwards.</p>
+<h3>Why is median displayed in clinical-trial tables?</h3>
+<p>Median is often reported alongside quartiles and range when the data may be skewed or when the typical central observation is more meaningfully represented by the middle value. It is frequently seen in laboratory, duration, time-to-event-related descriptive and other clinical summaries, depending on the analysis plan.</p>
+<h3>Validation checks</h3>
+<ol>
+<li>Use the same eligible observations and analysis population as intended by the table.</li>
+<li>Sort the non-missing values and identify the middle position(s).</li>
+<li>For an even N, verify the method used to combine the two middle observations.</li>
+<li>Check that missing values are excluded according to the analysis rules.</li>
+<li>Confirm the software's quantile/median definition where relevant, especially for quartiles.</li>
+</ol>
+<h2>6. Mean versus median: why both may be needed</h2>
+<p>Mean and median both describe the centre of numerical data, but they answer the question in different ways.</p>
+<table>
+<thead>
+<tr>
+  <th>Measure</th>
+  <th>What it represents</th>
+  <th>Sensitivity to extreme values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Mean</td>
+  <td>Arithmetic average</td>
+  <td>More sensitive</td>
+</tr>
+<tr>
+  <td>Median</td>
+  <td>Middle of ordered observations</td>
+  <td>Less sensitive</td>
+</tr>
+</tbody>
+</table>
+<p>Using the ages <code>20, 22, 24, 26, 58</code>:</p>
+<ul>
+<li>Mean = 30 years</li>
+<li>Median = 24 years</li>
+</ul>
+<p>The mean is higher because the value 58 influences the average. Reporting both gives the reader more context than reporting either measure alone.</p>
+<p>A difference between mean and median can suggest skewness, but it does not by itself prove the shape of the distribution. A histogram, box plot or other distributional assessment may be needed.</p>
+<h2>7. Variance and standard deviation</h2>
+<p>Knowing the mean does not tell us whether observations are clustered closely around it or widely spread out. Measures of variability help answer that question.</p>
+<h3>7.1 Variance</h3>
+<p>Variance summarises the average squared distance of observations from the mean. Squaring the deviations prevents positive and negative differences from cancelling each other out.</p>
+<p>For a sample, the usual sample variance is:</p>
+<p>[
+s^2 = \frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}
+]</p>
+<p>Here, (x_i) is an observed value, (\bar{x}) is the sample mean and (n) is the number of observations. The denominator is <code>n - 1</code> for the usual sample variance.</p>
+<p>Variance is expressed in squared units, such as kg² when the original measurement is in kg. This makes it less intuitive to interpret directly.</p>
+<h3>7.2 Standard deviation (SD)</h3>
+<p>The <strong>standard deviation</strong> is the square root of the variance. It describes the spread of observations around the mean in the original measurement units.</p>
+<p>A smaller SD indicates that observations are more tightly clustered around the mean. A larger SD indicates greater variability.</p>
+<p>For the ages <code>20, 22, 24, 26, 58</code>, the sample mean is 30 years and the sample SD is approximately 15.81 years.</p>
+<p>The SD is large relative to the clustering of the first four ages because the value 58 is far from the mean.</p>
+<h3>What SD does and does not tell us</h3>
+<ul>
+<li>SD describes variability in the observed values.</li>
+<li>SD is not the same as the standard error (SE).</li>
+<li>SD does not describe the uncertainty of the estimated mean; SE is commonly used for that purpose.</li>
+<li>A value within one SD of the mean is not guaranteed to contain a particular proportion of observations unless distributional assumptions are considered.</li>
+</ul>
+<p>For a roughly normal distribution, about 68% of observations lie within one SD of the mean, about 95% within two SDs, and about 99.7% within three SDs. These are approximate properties of the normal distribution, not universal rules for every dataset.</p>
+<h3>Why are mean and SD often shown together?</h3>
+<p>A mean alone describes the average but not the spread. SD adds information about how variable the observations are. For example, two treatment groups can have the same mean but very different SDs.</p>
+<h3>Validation checks</h3>
+<ol>
+<li>Confirm whether the analysis uses sample SD or another specified definition.</li>
+<li>Recalculate SD using the correct observations and denominator.</li>
+<li>Confirm that the SD is calculated from the same population and records as the mean.</li>
+<li>Check that the result is non-negative and is expressed in the correct units.</li>
+<li>Review extreme values because they can substantially affect SD.</li>
+<li>Do not compare SD directly with SE as though they measure the same thing.</li>
+</ol>
+<h2>8. Quartiles, percentiles and interquartile range</h2>
+<p>Quartiles and percentiles describe the position of observations within an ordered dataset.</p>
+<ul>
+<li><strong>First quartile (Q1):</strong> The 25th percentile. About 25% of observations are at or below this point.</li>
+<li><strong>Median (Q2):</strong> The 50th percentile.</li>
+<li><strong>Third quartile (Q3):</strong> The 75th percentile. About 75% of observations are at or below this point.</li>
+<li><strong>Percentile:</strong> A value below which a specified percentage of observations fall.</li>
+<li><strong>Interquartile range (IQR):</strong> <code>Q3 - Q1</code>, describing the spread of the middle 50% of observations.</li>
+</ul>
+<h3>Why are they useful?</h3>
+<p>Quartiles and percentiles help describe where observations fall, not just the average. The IQR is less influenced by extreme values than the full range and is often useful for skewed data.</p>
+<p>A common table format is:</p>
+<p><code>Median (Q1, Q3)</code></p>
+<p>For example, <code>24 (22, 26)</code> indicates a median of 24, with Q1 = 22 and Q3 = 26. The middle half of the observations lies approximately between 22 and 26, subject to the quantile definition used.</p>
+<h3>Important note about calculation methods</h3>
+<p>Different statistical software and procedures can use different quantile definitions, especially for small datasets. Therefore, when validating Q1, median and Q3, confirm the method specified by the analysis plan or programming standards and use a consistent method in the independent check.</p>
+<h3>Validation checks</h3>
+<ol>
+<li>Confirm the observations and missing-data rules.</li>
+<li>Confirm the quantile definition or software method.</li>
+<li>Check that Q1 is not greater than the median and the median is not greater than Q3.</li>
+<li>Recalculate IQR as Q3 minus Q1.</li>
+<li>Compare the reported values with an independent calculation using the same method.</li>
+</ol>
+<h2>9. Distribution and outliers</h2>
+<p>A distribution describes how values are spread across the possible range. It helps us understand whether values are concentrated around the centre, spread evenly, or clustered more heavily on one side.</p>
+<h3>9.1 Symmetric distribution</h3>
+<p>In a roughly symmetric distribution, values are distributed in a similar way on either side of the centre. The mean and median are often relatively close, although they do not have to be identical.</p>
+<h3>9.2 Right-skewed distribution</h3>
+<p>A right-skewed distribution has a longer tail towards higher values. A small number of high observations may pull the mean above the median.</p>
+<p>Examples may include duration or cost variables where most observations are relatively low but a few are much higher.</p>
+<h3>9.3 Left-skewed distribution</h3>
+<p>A left-skewed distribution has a longer tail towards lower values. A small number of low observations may pull the mean below the median.</p>
+<h3>9.4 Outliers</h3>
+<p>An outlier is an observation that is unusually distant from the other observations. It may be a valid extreme measurement, a data-entry issue, a unit problem or a result requiring clinical review.</p>
+<p>A common exploratory rule flags values below <code>Q1 - 1.5 × IQR</code> or above <code>Q3 + 1.5 × IQR</code>. This is a screening convention, not an automatic rule for excluding data from a clinical-trial analysis.</p>
+<h3>How should we investigate an unusual value?</h3>
+<ul>
+<li>Trace it to the participant, visit, parameter and source record.</li>
+<li>Confirm units, decimal places and data transformations.</li>
+<li>Check whether the record is duplicated or incorrectly selected.</li>
+<li>Review relevant data queries or clinical context when available.</li>
+<li>Follow the protocol, statistical analysis plan (SAP), data review conventions and approved analysis rules.</li>
+</ul>
+<p>Never delete or exclude an observation simply because it changes the mean or SD.</p>
+<h2>10. How descriptive statistics appear in a clinical-trial table</h2>
+<p>A baseline characteristics table may present continuous variables in a format such as:</p>
+<table>
+<thead>
+<tr>
+  <th>Parameter</th>
+  <th>Treatment A (N=50)</th>
+  <th>Treatment B (N=48)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Age (years), Mean (SD)</td>
+  <td>52.4 (11.2)</td>
+  <td>51.8 (10.7)</td>
+</tr>
+<tr>
+  <td>Age (years), Median</td>
+  <td>53.0</td>
+  <td>52.0</td>
+</tr>
+<tr>
+  <td>Age (years), Min, Max</td>
+  <td>24, 78</td>
+  <td>22, 76</td>
+</tr>
+<tr>
+  <td>Weight (kg), Mean (SD)</td>
+  <td>69.8 (13.4)</td>
+  <td>70.1 (12.8)</td>
+</tr>
+</tbody>
+</table>
+<p><em>The values in this example are illustrative and are not from an actual clinical study.</em></p>
+<h3>How to read this table</h3>
+<ul>
+<li>The table title and population description tell you which participants are being summarised.</li>
+<li>The treatment columns identify the groups being compared descriptively.</li>
+<li>The N in the column heading may represent the group population size; the N for an individual parameter may be smaller if values are missing. Always check the table footnotes and conventions.</li>
+<li>Mean (SD) gives the average and the variability.</li>
+<li>Median gives the centre of the ordered observations.</li>
+<li>Minimum and maximum show the observed endpoints.</li>
+</ul>
+<h3>What can we conclude?</h3>
+<p>The example suggests that the age and weight summaries are broadly similar between the two treatment groups. However, descriptive summaries alone do not establish that groups are statistically equivalent or that any observed difference is clinically important. Formal comparisons require the appropriate analysis and context.</p>
+<h2>11. A practical interpretation checklist</h2>
+<p>When reviewing a descriptive statistics table, ask:</p>
+<ol>
+<li>What population is being summarised?</li>
+<li>What parameter, unit, visit and treatment group are shown?</li>
+<li>What does N represent for this row?</li>
+<li>Is the mean a useful summary, or might extreme values affect it?</li>
+<li>How does the median compare with the mean?</li>
+<li>Is the SD small or large relative to the measurement and mean?</li>
+<li>What do the minimum and maximum tell us? Are the endpoints plausible?</li>
+<li>Would quartiles or a distribution plot help explain the data?</li>
+<li>Are missing values and denominators handled consistently?</li>
+<li>Do the table footnotes, SAP and analysis specifications support the presentation?</li>
+</ol>
+<h2>12. Basic independent validation framework</h2>
+<p>Validation should cover both the numerical calculation and the appropriateness of the records included.</p>
+<table>
+<thead>
+<tr>
+  <th>Check area</th>
+  <th>Questions to ask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Population</td>
+  <td>Are the correct participants included?</td>
+</tr>
+<tr>
+  <td>Record selection</td>
+  <td>Is the correct parameter, visit, baseline or analysis record selected?</td>
+</tr>
+<tr>
+  <td>Missing data</td>
+  <td>Are missing values excluded or handled according to the specification?</td>
+</tr>
+<tr>
+  <td>N</td>
+  <td>Does the reported N match the eligible non-missing observations?</td>
+</tr>
+<tr>
+  <td>Mean</td>
+  <td>Does sum divided by N reproduce the mean before rounding?</td>
+</tr>
+<tr>
+  <td>Median</td>
+  <td>Does the ordered dataset reproduce the median?</td>
+</tr>
+<tr>
+  <td>SD</td>
+  <td>Is the correct SD definition and denominator used?</td>
+</tr>
+<tr>
+  <td>Min/Max</td>
+  <td>Do the reported endpoints match the selected observations?</td>
+</tr>
+<tr>
+  <td>Quartiles</td>
+  <td>Is the specified quantile method used consistently?</td>
+</tr>
+<tr>
+  <td>Presentation</td>
+  <td>Are units, decimal places, labels and footnotes correct?</td>
+</tr>
+</tbody>
+</table>
+<p>A correct calculation on the wrong records is still an incorrect result. Always validate record selection and analysis rules before validating the arithmetic.</p>
+<h2>13. Key takeaways</h2>
+<ul>
+<li>Statistics turn many individual observations into summaries that are easier to understand.</li>
+<li>N tells us how many observations contributed to a summary; it may differ from the total number of participants.</li>
+<li>Minimum and maximum show the observed endpoints, not the overall shape of the data.</li>
+<li>Mean describes the arithmetic average and can be influenced by extreme values.</li>
+<li>Median describes the centre of ordered observations and is less sensitive to extremes.</li>
+<li>SD describes variability around the mean; it is not the same as SE.</li>
+<li>Quartiles and IQR describe the spread and position of the middle part of the data.</li>
+<li>Distribution and outlier assessment help determine whether a summary gives a useful picture of the data.</li>
+<li>In clinical-trial tables, interpret each statistic in the context of the population, parameter, visit, units and analysis rules.</li>
+<li>Validation must check both the selected data and the calculations.</li>
+</ul>
+<hr>
+<h2>Suggested knowledge-check questions</h2>
+<ol>
+<li>A dataset contains the values 10, 12, 13, 15 and 50. Why is the mean higher than the median?</li>
+<li>If the study has 100 participants but only 92 have a baseline laboratory result, what might N represent in that laboratory summary?</li>
+<li>Two groups have the same mean but different SDs. What does that tell you?</li>
+<li>Why might median (Q1, Q3) be preferred or shown alongside mean (SD) for skewed data?</li>
+<li>Does an unusually high maximum automatically mean that the observation should be excluded?</li>
+<li>Why must the analysis population and record-selection rules be checked before recalculating a statistic?</li>
+</ol>
+<h2>Further reading</h2>
+<p>For a production website, add links to the statistical references and study-specific guidance selected for the intended audience. The definitions and examples in this module are introductory; the protocol, SAP, table shells and programming specifications govern the methods used in an actual clinical trial.</p>
+</div></main><footer><div class="wrap footer-inner">© 2026 BiostatTools · Independent open-source initiative</div></footer></body></html>
