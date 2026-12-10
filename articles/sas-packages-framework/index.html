@@ -202,12 +202,18 @@ filename packages &quot;C:/SAS_PACKAGES&quot;;
 <li>Adding or updating expected observations, where appropriate to the derivation.</li>
 </ul>
 <p>The package documentation and source code should be treated as the authority for each macro's current parameters, supported use cases and implementation details. Always validate a derivation against the study protocol, SAP, ADaM specifications and applicable standards before using it in a study deliverable.</p>
-<h3>Exploring ADaMSki and contributing</h3>
-<p>The original project is available from <a href="https://github.com/PharmaForest/adamski">PharmaForest/adamski</a>. Its documentation is published at <a href="https://pharmaforest.github.io/adamski/">pharmaforest.github.io/adamski</a>.</p>
-<p>A contributor fork is also available at <a href="https://github.com/manivannan-mathiazhagan/adamski">manivannan-mathiazhagan/adamski</a>. The fork's repository description identifies it as a fork of PharmaForest/adamski for contributing SAS macros. The fork is a place to view that contribution work; the upstream PharmaForest repository remains the original project.</p>
-<blockquote>
-<p><strong>Package count:</strong> The PharmaForest ADaMSki repository contains a collection of derivation utilities and package documentation. The exact number of available macros can change as the project evolves, so this article deliberately avoids presenting an unverified fixed count such as 51. Check the current package documentation and repository for the latest inventory.</p>
-</blockquote>
+<h3>ADaMSki: reusable ADaM derivation utilities</h3>
+<p><a href="https://github.com/PharmaForest/adamski">ADaMSki</a> is a PharmaForest SAS package inspired by the R package <code>{admiral}</code>. It brings a modular, reusable approach to common CDISC ADaM derivations in SAS. Rather than treating each derivation as a one-off program, ADaMSki provides utilities that can be explored, combined and adapted within a study-specific programming workflow.</p>
+<p>Examples of derivation areas covered by the package include:</p>
+<ul>
+<li>Study day and relative day calculations.</li>
+<li>Age and duration derivations.</li>
+<li>Baseline and change-from-baseline variables.</li>
+<li>Sequence variables and record-level flags.</li>
+<li>Lookup-based derivations and expected-observation handling.</li>
+</ul>
+<p>The examples above describe areas represented in the package documentation; consult the current <a href="https://pharmaforest.github.io/adamski/">ADaMSki documentation</a> and source code for the available macros, parameters, requirements and usage examples. The package inventory can evolve, so this article does not assign a fixed macro count.</p>
+<p>ADaMSki illustrates how a collection of focused derivation utilities can support a consistent programming approach. Study teams remain responsible for ensuring that every derivation follows the protocol, SAP, ADaM specifications and applicable standards, and is appropriately tested and reviewed.</p>
 <h2>Using community packages responsibly</h2>
 <p>Open-source availability does not remove the need for technical and governance review. Before adopting a package in a regulated or production clinical-trial workflow:</p>
 <ul>
@@ -231,7 +237,6 @@ filename packages &quot;C:/SAS_PACKAGES&quot;;
 <li><a href="https://github.com/PharmaForest/sas_definer">PharmaForest sas_definer – Define-XML</a></li>
 <li><a href="https://github.com/PharmaForest/GetCDISCCodelist">PharmaForest GetCDISCCodelist – CDISC terminology</a></li>
 <li><a href="https://pharmaforest.github.io/adamski/">ADaMSki documentation</a></li>
-<li><a href="https://github.com/manivannan-mathiazhagan/adamski">Manivannan's ADaMSki contribution fork</a></li>
 </ul>
 <p><em>BiostatTools links to these independent projects for learning and reference. Their maintainers retain ownership of their respective repositories, documentation and release decisions. Check each project's licence and documentation before reuse.</em></p>
 </div></main><footer><div class="wrap footer-inner">© 2026 BiostatTools · Independent open-source initiative</div></footer></body></html>
