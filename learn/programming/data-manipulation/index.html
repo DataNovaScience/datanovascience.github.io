@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Practical clinical-trial programming guidance and examples."><title>SDTM Demographics (DM) | BiostatTools</title><link rel="icon" type="image/svg+xml" href="/assets/ASSET0002_favicon.svg"><link rel="stylesheet" href="/css/style.css"><style>.style-ST-H1{font-family:Aptos Display,sans-serif;font-size:40.00px;font-weight:700;color:#173957;text-align:left}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Practical data manipulation and transformation."><title>Clinical Data Manipulation and Transformation | BiostatTools</title><link rel="icon" type="image/svg+xml" href="/assets/ASSET0002_favicon.svg"><link rel="stylesheet" href="/css/style.css"><style>.style-ST-H1{font-family:Aptos Display,sans-serif;font-size:40.00px;font-weight:700;color:#173957;text-align:left}
 .style-ST-H2{font-family:Aptos Display,sans-serif;font-size:29.33px;font-weight:700;color:#173957;text-align:left}
 .style-ST-H3{font-family:Aptos,sans-serif;font-size:22.67px;font-weight:700;color:#147D80;text-align:left}
 .style-ST-BODY{font-family:Aptos,sans-serif;font-size:16.00px;color:#52616B;text-align:left}
@@ -54,22 +54,156 @@
 .page-hero + .style-ST-BODY ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0;margin:20px 0 30px}.page-hero + .style-ST-BODY ul li{padding:20px;border:1px solid #dce8ed;border-radius:15px;background:linear-gradient(145deg,#fff 45%,#f1f8f7);box-shadow:0 7px 20px rgba(24,55,80,.04);line-height:1.7}.page-hero + .style-ST-BODY ul li:nth-child(2){background:linear-gradient(145deg,#fff 45%,#f0f5fb)}.page-hero + .style-ST-BODY ul li:nth-child(3){background:linear-gradient(145deg,#fff 45%,#fbf4eb)}.page-hero + .style-ST-BODY ul li:nth-child(4){background:linear-gradient(145deg,#fff 45%,#f5f0fa)}.page-hero + .style-ST-BODY ul li strong{display:block;color:#173b5c;font-size:17px;margin-bottom:5px}
 .about-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 30px}.about-feature-card{position:relative;padding:22px 22px 20px;border:1px solid #dce8ed;border-radius:16px;background:linear-gradient(145deg,#fff 45%,#f1f8f7);box-shadow:0 8px 22px rgba(24,55,80,.045)}.about-feature-icon{display:inline-grid;place-items:center;width:38px;height:38px;margin-bottom:10px;border-radius:12px;background:#e4f3f0;color:#147d80;font-size:12px;font-weight:850;letter-spacing:.5px}.about-feature-card:nth-child(2){background:linear-gradient(145deg,#fff 45%,#f0f5fb)}.about-feature-card:nth-child(2) .about-feature-icon{background:#e6eff8;color:#3978a5}.about-feature-card:nth-child(3){background:linear-gradient(145deg,#fff 45%,#fbf4eb)}.about-feature-card:nth-child(3) .about-feature-icon{background:#f8ead8;color:#b77932}.about-feature-card:nth-child(4){background:linear-gradient(145deg,#fff 45%,#f5f0fa)}.about-feature-card:nth-child(4) .about-feature-icon{background:#eee5f6;color:#8c65b2}.about-feature-card h3{color:#173b5c;margin:0 0 7px;font-size:18px}.about-feature-card p{margin:0;font-size:14px;line-height:1.7;color:#5b6d7e}
 @media(max-width:720px){.page-hero{grid-template-columns:1fr;gap:18px;padding:24px}.page-hero-art{min-height:130px}.page-hero-art img{max-height:170px}.about-feature-grid{grid-template-columns:1fr}.page-hero + .style-ST-BODY ul{grid-template-columns:1fr}}
-</style><script src="/js/main.js" defer></script></head><body><header class="site-header"><nav class="wrap nav-shell" aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/ASSET0001_biostattools-logo.svg" alt="BiostatTools"></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="/biostatistics/">Biostatistics</a><a href="/programming/">Programming</a><a href="/tools/">Tools</a><a href="/resources/">Resources</a><a href="/about/">About</a></div></nav></header><main class="wrap section"><section class="page-hero"><div class="page-hero-copy"><p class="eyebrow">CLINICAL PROGRAMMING</p><h1>SDTM Demographics (DM)</h1><p class="page-hero-description">Explore practical guidance for structuring clinical-trial data and implementing CDISC standards.</p></div><div class="page-hero-art"><img src="/assets/ASSET0009_clinical-programming.svg" alt="" loading="lazy"></div></section><div class="style-ST-BODY"><p>The SDTM Demographics (DM) domain holds one record per subject. This starter uses synthetic data to check for duplicate subject identifiers before mapping. It does not implement all required DM variables or submission rules.</p>
+</style><script src="/js/main.js" defer></script></head><body><header class="site-header"><nav class="wrap nav-shell" aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/ASSET0001_biostattools-logo.svg" alt="BiostatTools"></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="/biostatistics/">Biostatistics</a><a href="/programming/">Programming</a><a href="/tools/">Tools</a><a href="/resources/">Resources</a><a href="/about/">About</a></div></nav></header><main class="wrap section"><div class="style-ST-BODY"><div class="module-learning-page"><section class="module-hero"><div class="module-hero-copy"><p class="eyebrow">CLINICAL PROGRAMMING MODULE</p><h1>Clinical Data Manipulation and Transformation</h1><p class="module-hero-description">Learn how to move from source data to structured analysis inputs. Each example uses synthetic data and demonstrates equivalent data manipulation in SAS, R and Python.</p></div><div class="module-hero-art"><img src="/assets/PRG002_data-manipulation.svg" alt="Clinical data manipulation workflow"></div></section><div class="module-topic-heading"><h2>Explore the topics</h2><p>Open a topic to read the explanation, examples and validation checks.</p></div><div class="module-accordion"><details class="module-section" id="importing-and-inspecting-source-data"><summary><span class="module-topic-title">Importing and inspecting source data</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>Understand file formats, column names, data types, encodings and date representations before transformation. Preserve an untouched copy of source data and document any import assumptions.</p>
 <h3>SAS</h3>
-<pre><code class="language-sas">proc sql;
-  select usubjid, count(*) as n
-  from mock_dm
-  group by usubjid
-  having calculated n &gt; 1;
-quit;
+<pre><code class="language-sas">proc import datafile=&quot;project/raw/labs.csv&quot;
+    out=work.labs
+    dbms=csv
+    replace;
+    guessingrows=max;
+run;
+
+proc contents data=work.labs; run;
 </code></pre>
 <h3>R</h3>
-<pre><code class="language-r">dplyr::count(mock_dm, USUBJID) |&gt;
-  dplyr::filter(n &gt; 1)
+<pre><code class="language-r">labs &lt;- readr::read_csv(
+  &quot;project/raw/labs.csv&quot;,
+  show_col_types = FALSE
+)
+glimpse(labs)
 </code></pre>
 <h3>Python</h3>
-<pre><code class="language-python">counts = mock_dm.groupby(&quot;USUBJID&quot;, dropna=False).size()
-print(counts[counts &gt; 1])
+<pre><code class="language-python">labs = pd.read_csv(&quot;project/raw/labs.csv&quot;)
+labs.dtypes
+labs.head()
+</code></pre></div></details><details class="module-section" id="filtering-records-and-selecting-variables"><summary><span class="module-topic-title">Filtering records and selecting variables</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>A filter should reflect a documented rule, such as selecting a parameter or a visit. Retain identifiers needed for traceability and avoid dropping records simply because a value appears unusual.</p>
+<h3>SAS</h3>
+<pre><code class="language-sas">data lb_glucose;
+    set labs;
+    where PARAMCD = &quot;GLUC&quot;;
+    keep STUDYID USUBJID LBSEQ VISIT PARAMCD LBSTRESN LBSTRESU;
+run;
 </code></pre>
-<p>Check missing identifiers separately before treating the input as ready for mapping.</p>
-</div></main><footer><div class="wrap footer-inner">© 2026 BiostatTools · Independent open-source initiative</div></footer></body></html>
+<h3>R</h3>
+<pre><code class="language-r">lb_glucose &lt;- labs |&gt;
+  filter(PARAMCD == &quot;GLUC&quot;) |&gt;
+  select(STUDYID, USUBJID, LBSEQ, VISIT,
+         PARAMCD, LBSTRESN, LBSTRESU)
+</code></pre>
+<h3>Python</h3>
+<pre><code class="language-python">lb_glucose = (
+    labs.loc[labs[&quot;PARAMCD&quot;].eq(&quot;GLUC&quot;),
+             [&quot;STUDYID&quot;, &quot;USUBJID&quot;, &quot;LBSEQ&quot;, &quot;VISIT&quot;,
+              &quot;PARAMCD&quot;, &quot;LBSTRESN&quot;, &quot;LBSTRESU&quot;]]
+)
+</code></pre></div></details><details class="module-section" id="sorting-and-selecting-the-latest-or-earliest-record"><summary><span class="module-topic-title">Sorting and selecting the latest or earliest record</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>Sorting is often required before selecting a record within a subject or parameter. Define tie-breaking rules explicitly; date alone may not uniquely identify a record.</p>
+<h3>SAS</h3>
+<pre><code class="language-sas">proc sort data=labs out=labs_sorted;
+    by USUBJID PARAMCD LBDTC LBSEQ;
+run;
+</code></pre>
+<h3>R</h3>
+<pre><code class="language-r">labs_sorted &lt;- labs |&gt;
+  arrange(USUBJID, PARAMCD, LBDTC, LBSEQ)
+</code></pre>
+<h3>Python</h3>
+<pre><code class="language-python">labs_sorted = labs.sort_values(
+    [&quot;USUBJID&quot;, &quot;PARAMCD&quot;, &quot;LBDTC&quot;, &quot;LBSEQ&quot;]
+)
+</code></pre></div></details><details class="module-section" id="merging-and-joining-datasets"><summary><span class="module-topic-title">Merging and joining datasets</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>Joins combine information using key variables. Before joining, establish whether the relationship is one-to-one, one-to-many or many-to-many. Unexpected row multiplication is a common programming defect.</p>
+<h3>SAS</h3>
+<pre><code class="language-sas">proc sort data=dm; by USUBJID; run;
+proc sort data=exposure; by USUBJID; run;
+
+data subject_exposure;
+    merge dm(in=a) exposure(in=b);
+    by USUBJID;
+    if a;
+run;
+</code></pre>
+<h3>R</h3>
+<pre><code class="language-r">subject_exposure &lt;- dm |&gt;
+  left_join(exposure, by = &quot;USUBJID&quot;)
+</code></pre>
+<h3>Python</h3>
+<pre><code class="language-python">subject_exposure = dm.merge(
+    exposure,
+    on=&quot;USUBJID&quot;,
+    how=&quot;left&quot;,
+    validate=&quot;one_to_many&quot;
+)
+</code></pre></div></details><details class="module-section" id="reshaping-wide-and-long-data"><summary><span class="module-topic-title">Reshaping wide and long data</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>Wide data stores repeated measurements in multiple columns. Long data stores each measurement as a separate row. The required structure depends on the analysis and output specification.</p>
+<h3>R</h3>
+<pre><code class="language-r">measurements_long &lt;- measurements_wide |&gt;
+  tidyr::pivot_longer(
+    cols = starts_with(&quot;VISIT&quot;),
+    names_to = &quot;VISIT&quot;,
+    values_to = &quot;AVAL&quot;
+  )
+</code></pre>
+<h3>Python</h3>
+<pre><code class="language-python">measurements_long = measurements_wide.melt(
+    id_vars=[&quot;USUBJID&quot;, &quot;PARAMCD&quot;],
+    var_name=&quot;VISIT&quot;,
+    value_name=&quot;AVAL&quot;
+)
+</code></pre>
+<h3>SAS</h3>
+<pre><code class="language-sas">data measurements_long;
+    set measurements_wide;
+    array visit_values {*} VISIT1-VISIT3;
+    do VISITN = 1 to dim(visit_values);
+        AVAL = visit_values[VISITN];
+        output;
+    end;
+    keep USUBJID PARAMCD VISITN AVAL;
+run;
+</code></pre></div></details><details class="module-section" id="deriving-variables-and-standardising-values"><summary><span class="module-topic-title">Deriving variables and standardising values</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>Derivations should be traceable to a specification. Standardise units, categories and date formats only when the conversion rule is known and documented.</p>
+<h3>SAS</h3>
+<pre><code class="language-sas">data lb_standard;
+    set labs;
+    if LBSTRESU = &quot;g/L&quot; then AVAL = LBSTRESN * 0.1;
+    else if LBSTRESU = &quot;mg/dL&quot; then AVAL = LBSTRESN;
+run;
+</code></pre>
+<h3>R</h3>
+<pre><code class="language-r">lb_standard &lt;- labs |&gt;
+  mutate(AVAL = case_when(
+    LBSTRESU == &quot;g/L&quot; ~ LBSTRESN * 0.1,
+    LBSTRESU == &quot;mg/dL&quot; ~ LBSTRESN,
+    TRUE ~ NA_real_
+  ))
+</code></pre>
+<h3>Python</h3>
+<pre><code class="language-python">labs[&quot;AVAL&quot;] = np.select(
+    [labs[&quot;LBSTRESU&quot;].eq(&quot;g/L&quot;), labs[&quot;LBSTRESU&quot;].eq(&quot;mg/dL&quot;)],
+    [labs[&quot;LBSTRESN&quot;] * 0.1, labs[&quot;LBSTRESN&quot;]],
+    default=np.nan
+)
+</code></pre>
+<p>This example is illustrative: actual unit conversions must follow the analyte-specific standard and study specification.</p></div></details><details class="module-section" id="duplicate-checks-and-reconciliation"><summary><span class="module-topic-title">Duplicate checks and reconciliation</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>Duplicate checks should use the intended key, not an arbitrary combination of every column. Review duplicate records and determine whether they are true duplicates, valid repeated observations or data issues.</p>
+<h3>SAS</h3>
+<pre><code class="language-sas">proc sort data=labs
+    out=labs_dedup
+    nodupkey
+    dupout=labs_duplicates;
+    by STUDYID USUBJID LBSEQ;
+run;
+</code></pre>
+<h3>R</h3>
+<pre><code class="language-r">duplicate_rows &lt;- labs |&gt;
+  count(STUDYID, USUBJID, LBSEQ) |&gt;
+  filter(n &gt; 1)
+</code></pre>
+<h3>Python</h3>
+<pre><code class="language-python">duplicate_rows = labs.loc[
+    labs.duplicated([&quot;STUDYID&quot;, &quot;USUBJID&quot;, &quot;LBSEQ&quot;], keep=False)
+]
+</code></pre></div></details><details class="module-section" id="transformation-validation"><summary><span class="module-topic-title">Transformation validation</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>After each major transformation, reconcile input and output counts, check join completeness, review missing values and inspect derived values. Keep a clear record of excluded records and reasons.</p>
+<ul>
+<li>Compare counts before and after filtering.</li>
+<li>Check unmatched keys after joins.</li>
+<li>Verify that expected variables and types are present.</li>
+<li>Review minimum, maximum and missing values for derived variables.</li>
+<li>Confirm that transformations preserve the intended data grain.</li>
+</ul></div></details></div></div></div></main><footer><div class="wrap footer-inner">© 2026 BiostatTools · Independent open-source initiative</div></footer></body></html>

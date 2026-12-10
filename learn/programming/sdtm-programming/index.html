@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore practical ADaM concepts, derivations and programming approaches for analysis-ready clinical data."><title>Deriving baseline | BiostatTools</title><link rel="icon" type="image/svg+xml" href="/assets/ASSET0002_favicon.svg"><link rel="stylesheet" href="/css/style.css"><style>.style-ST-H1{font-family:Aptos Display,sans-serif;font-size:40.00px;font-weight:700;color:#173957;text-align:left}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="From source data to SDTM domains."><title>SDTM Programming | BiostatTools</title><link rel="icon" type="image/svg+xml" href="/assets/ASSET0002_favicon.svg"><link rel="stylesheet" href="/css/style.css"><style>.style-ST-H1{font-family:Aptos Display,sans-serif;font-size:40.00px;font-weight:700;color:#173957;text-align:left}
 .style-ST-H2{font-family:Aptos Display,sans-serif;font-size:29.33px;font-weight:700;color:#173957;text-align:left}
 .style-ST-H3{font-family:Aptos,sans-serif;font-size:22.67px;font-weight:700;color:#147D80;text-align:left}
 .style-ST-BODY{font-family:Aptos,sans-serif;font-size:16.00px;color:#52616B;text-align:left}
@@ -54,6 +54,194 @@
 .page-hero + .style-ST-BODY ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0;margin:20px 0 30px}.page-hero + .style-ST-BODY ul li{padding:20px;border:1px solid #dce8ed;border-radius:15px;background:linear-gradient(145deg,#fff 45%,#f1f8f7);box-shadow:0 7px 20px rgba(24,55,80,.04);line-height:1.7}.page-hero + .style-ST-BODY ul li:nth-child(2){background:linear-gradient(145deg,#fff 45%,#f0f5fb)}.page-hero + .style-ST-BODY ul li:nth-child(3){background:linear-gradient(145deg,#fff 45%,#fbf4eb)}.page-hero + .style-ST-BODY ul li:nth-child(4){background:linear-gradient(145deg,#fff 45%,#f5f0fa)}.page-hero + .style-ST-BODY ul li strong{display:block;color:#173b5c;font-size:17px;margin-bottom:5px}
 .about-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 30px}.about-feature-card{position:relative;padding:22px 22px 20px;border:1px solid #dce8ed;border-radius:16px;background:linear-gradient(145deg,#fff 45%,#f1f8f7);box-shadow:0 8px 22px rgba(24,55,80,.045)}.about-feature-icon{display:inline-grid;place-items:center;width:38px;height:38px;margin-bottom:10px;border-radius:12px;background:#e4f3f0;color:#147d80;font-size:12px;font-weight:850;letter-spacing:.5px}.about-feature-card:nth-child(2){background:linear-gradient(145deg,#fff 45%,#f0f5fb)}.about-feature-card:nth-child(2) .about-feature-icon{background:#e6eff8;color:#3978a5}.about-feature-card:nth-child(3){background:linear-gradient(145deg,#fff 45%,#fbf4eb)}.about-feature-card:nth-child(3) .about-feature-icon{background:#f8ead8;color:#b77932}.about-feature-card:nth-child(4){background:linear-gradient(145deg,#fff 45%,#f5f0fa)}.about-feature-card:nth-child(4) .about-feature-icon{background:#eee5f6;color:#8c65b2}.about-feature-card h3{color:#173b5c;margin:0 0 7px;font-size:18px}.about-feature-card p{margin:0;font-size:14px;line-height:1.7;color:#5b6d7e}
 @media(max-width:720px){.page-hero{grid-template-columns:1fr;gap:18px;padding:24px}.page-hero-art{min-height:130px}.page-hero-art img{max-height:170px}.about-feature-grid{grid-template-columns:1fr}.page-hero + .style-ST-BODY ul{grid-template-columns:1fr}}
-</style><script src="/js/main.js" defer></script></head><body><header class="site-header"><nav class="wrap nav-shell" aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/ASSET0001_biostattools-logo.svg" alt="BiostatTools"></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="/biostatistics/">Biostatistics</a><a href="/programming/">Programming</a><a href="/tools/">Tools</a><a href="/resources/">Resources</a><a href="/about/">About</a></div></nav></header><main class="wrap section"><section class="page-hero"><div class="page-hero-copy"><p class="eyebrow">CLINICAL PROGRAMMING</p><h1>Deriving baseline</h1><p class="page-hero-description">Explore practical ADaM concepts, derivations and programming approaches for analysis-ready clinical data.</p></div><div class="page-hero-art"><img src="/assets/ASSET0009_clinical-programming.svg" alt="" loading="lazy"></div></section><div class="style-ST-BODY"><h1>Draft: Deriving baseline</h1>
-<p>Replace this draft with the approved ADaM learning content before changing its Excel status to Published.</p>
-</div></main><footer><div class="wrap footer-inner">© 2026 BiostatTools · Independent open-source initiative</div></footer></body></html>
+</style><script src="/js/main.js" defer></script></head><body><header class="site-header"><nav class="wrap nav-shell" aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/ASSET0001_biostattools-logo.svg" alt="BiostatTools"></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="/biostatistics/">Biostatistics</a><a href="/programming/">Programming</a><a href="/tools/">Tools</a><a href="/resources/">Resources</a><a href="/about/">About</a></div></nav></header><main class="wrap section"><div class="style-ST-BODY"><div class="module-learning-page"><section class="module-hero"><div class="module-hero-copy"><p class="eyebrow">CLINICAL PROGRAMMING MODULE</p><h1>SDTM Programming: From Source Data to Standard Domains</h1><p class="module-hero-description">This module introduces the programming workflow used to transform collected clinical data into SDTM domains. Examples are simplified and synthetic; implementation must follow the applicable CDISC standards, study metadata and sponsor specifications.</p></div><div class="module-hero-art"><img src="/assets/PRG003_sdtm-programming.svg" alt="SDTM mapping and domain programming workflow"></div></section><div class="module-topic-heading"><h2>Explore the topics</h2><p>Open a topic to read the explanation, examples and validation checks.</p></div><div class="module-accordion"><details class="module-section" id="understanding-the-sdtm-programming-workflow"><summary><span class="module-topic-title">Understanding the SDTM programming workflow</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>A typical workflow includes source review, mapping specification, domain programming, controlled terminology application, validation and issue resolution.</p>
+<ol>
+<li>Review source datasets, CRF annotations and transfer specifications.</li>
+<li>Map source fields to SDTM variables and domains.</li>
+<li>Apply required identifiers, timing variables and terminology.</li>
+<li>Derive variables only where the mapping specification requires them.</li>
+<li>Run structural and conformance checks and resolve findings.</li>
+</ol>
+<p>The examples in this module focus on the programming concepts, not a complete submission-ready implementation.</p></div></details><details class="module-section" id="subject-identifiers-and-study-level-variables"><summary><span class="module-topic-title">Subject identifiers and study-level variables</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>Identifiers such as STUDYID, DOMAIN and USUBJID support traceability across domains. The subject identifier must be consistent across all subject-level records.</p>
+<h3>SAS</h3>
+<pre><code class="language-sas">data dm_base;
+    set raw.dm;
+    length DOMAIN $2 USUBJID $40;
+    DOMAIN = &quot;DM&quot;;
+    USUBJID = catx(&quot;-&quot;, STUDYID, SITEID, SUBJID);
+run;
+</code></pre>
+<h3>R</h3>
+<pre><code class="language-r">dm_base &lt;- raw_dm |&gt;
+  mutate(
+    DOMAIN = &quot;DM&quot;,
+    USUBJID = paste(STUDYID, SITEID, SUBJID, sep = &quot;-&quot;)
+  )
+</code></pre>
+<h3>Python</h3>
+<pre><code class="language-python">dm_base = raw_dm.copy()
+dm_base[&quot;DOMAIN&quot;] = &quot;DM&quot;
+dm_base[&quot;USUBJID&quot;] = (
+    dm_base[&quot;STUDYID&quot;].astype(str) + &quot;-&quot; +
+    dm_base[&quot;SITEID&quot;].astype(str) + &quot;-&quot; +
+    dm_base[&quot;SUBJID&quot;].astype(str)
+)
+</code></pre>
+<p>Confirm that the subject identifier construction matches the study's approved convention; do not assume that concatenating these fields is always correct.</p></div></details><details class="module-section" id="mapping-source-fields-to-sdtm-variables"><summary><span class="module-topic-title">Mapping source fields to SDTM variables</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>Create a mapping specification before coding. It should identify source, target, transformation, controlled terminology, origin and any special handling.</p>
+<table>
+<thead>
+<tr>
+  <th>Source concept</th>
+  <th>Illustrative SDTM target</th>
+  <th>Programming consideration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Subject number</td>
+  <td>USUBJID</td>
+  <td>Apply approved identifier rule</td>
+</tr>
+<tr>
+  <td>Age</td>
+  <td>AGE</td>
+  <td>Confirm units and reference date</td>
+</tr>
+<tr>
+  <td>Sex</td>
+  <td>SEX</td>
+  <td>Apply controlled terminology</td>
+</tr>
+<tr>
+  <td>Country</td>
+  <td>COUNTRY</td>
+  <td>Apply required country coding</td>
+</tr>
+<tr>
+  <td>Date of birth</td>
+  <td>BRTHDTC</td>
+  <td>Apply privacy and partial-date rules</td>
+</tr>
+</tbody>
+</table>
+<h3>SAS</h3>
+<pre><code class="language-sas">data sdtm_dm;
+    set dm_base;
+    length SEX $1;
+    AGE = raw_age;
+    SEX = upcase(strip(raw_sex));
+    COUNTRY = upcase(strip(raw_country));
+    keep STUDYID DOMAIN USUBJID AGE SEX COUNTRY;
+run;
+</code></pre>
+<h3>R</h3>
+<pre><code class="language-r">sdtm_dm &lt;- dm_base |&gt;
+  transmute(
+    STUDYID, DOMAIN, USUBJID,
+    AGE = raw_age,
+    SEX = toupper(trimws(raw_sex)),
+    COUNTRY = toupper(trimws(raw_country))
+  )
+</code></pre>
+<h3>Python</h3>
+<pre><code class="language-python">sdtm_dm = dm_base[
+    [&quot;STUDYID&quot;, &quot;DOMAIN&quot;, &quot;USUBJID&quot;]
+].copy()
+sdtm_dm[&quot;AGE&quot;] = dm_base[&quot;raw_age&quot;]
+sdtm_dm[&quot;SEX&quot;] = dm_base[&quot;raw_sex&quot;].astype(&quot;string&quot;).str.strip().str.upper()
+sdtm_dm[&quot;COUNTRY&quot;] = dm_base[&quot;raw_country&quot;].astype(&quot;string&quot;).str.strip().str.upper()
+</code></pre></div></details><details class="module-section" id="building-the-dm-domain"><summary><span class="module-topic-title">Building the DM domain</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>The Demographics (DM) domain generally has one record per subject. It contains subject-level characteristics and variables needed to identify and describe each participant.</p>
+<p>Programming checks should include one record per USUBJID, required identifiers, valid terminology and appropriate handling of missing or partial dates.</p>
+<h3>SAS</h3>
+<pre><code class="language-sas">proc sort data=sdtm_dm out=dm_sorted;
+    by STUDYID USUBJID;
+run;
+
+proc sort data=dm_sorted
+    out=dm_unique
+    nodupkey
+    dupout=dm_duplicate;
+    by STUDYID USUBJID;
+run;
+</code></pre>
+<h3>R</h3>
+<pre><code class="language-r">dm_duplicate &lt;- sdtm_dm |&gt;
+  count(STUDYID, USUBJID) |&gt;
+  filter(n &gt; 1)
+</code></pre>
+<h3>Python</h3>
+<pre><code class="language-python">dm_duplicate = sdtm_dm.loc[
+    sdtm_dm.duplicated([&quot;STUDYID&quot;, &quot;USUBJID&quot;], keep=False)
+]
+</code></pre></div></details><details class="module-section" id="building-an-lb-domain-repeated-measurements"><summary><span class="module-topic-title">Building an LB domain: repeated measurements</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>Laboratory data are generally represented as repeated observations. The programming grain must retain the subject, test, specimen, time point and other identifiers needed to distinguish records.</p>
+<h3>SAS</h3>
+<pre><code class="language-sas">data sdtm_lb;
+    set raw.lb;
+    length DOMAIN $2;
+    DOMAIN = &quot;LB&quot;;
+    LBTESTCD = upcase(strip(TEST_CODE));
+    LBORRES = strip(RESULT_TEXT);
+    LBORRESU = strip(RESULT_UNIT);
+run;
+</code></pre>
+<h3>R</h3>
+<pre><code class="language-r">sdtm_lb &lt;- raw_lb |&gt;
+  mutate(
+    DOMAIN = &quot;LB&quot;,
+    LBTESTCD = toupper(trimws(TEST_CODE)),
+    LBORRES = trimws(RESULT_TEXT),
+    LBORRESU = trimws(RESULT_UNIT)
+  )
+</code></pre>
+<h3>Python</h3>
+<pre><code class="language-python">sdtm_lb = raw_lb.copy()
+sdtm_lb[&quot;DOMAIN&quot;] = &quot;LB&quot;
+sdtm_lb[&quot;LBTESTCD&quot;] = sdtm_lb[&quot;TEST_CODE&quot;].str.strip().str.upper()
+sdtm_lb[&quot;LBORRES&quot;] = sdtm_lb[&quot;RESULT_TEXT&quot;].astype(&quot;string&quot;).str.strip()
+sdtm_lb[&quot;LBORRESU&quot;] = sdtm_lb[&quot;RESULT_UNIT&quot;].astype(&quot;string&quot;).str.strip()
+</code></pre></div></details><details class="module-section" id="dates-partial-dates-and-iso-8601"><summary><span class="module-topic-title">Dates, partial dates and ISO 8601</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>Clinical source dates may be complete or partial. Do not invent missing date components. Preserve partial-date information according to the applicable SDTM guidance and study rules.</p>
+<h3>SAS</h3>
+<pre><code class="language-sas">data date_example;
+    set raw_dates;
+    if lengthn(strip(RESULT_DATE)) = 10 then
+        RESULT_DTC = put(input(RESULT_DATE, yymmdd10.), e8601da.);
+    else RESULT_DTC = strip(RESULT_DATE);
+run;
+</code></pre>
+<h3>R</h3>
+<pre><code class="language-r">date_example &lt;- raw_dates |&gt;
+  mutate(
+    RESULT_DTC = if_else(
+      nchar(trimws(RESULT_DATE)) == 10,
+      format(as.Date(RESULT_DATE), &quot;%Y-%m-%d&quot;),
+      trimws(RESULT_DATE)
+    )
+  )
+</code></pre>
+<h3>Python</h3>
+<pre><code class="language-python">date_example = raw_dates.copy()
+complete = date_example[&quot;RESULT_DATE&quot;].str.len().eq(10)
+date_example[&quot;RESULT_DTC&quot;] = date_example[&quot;RESULT_DATE&quot;]
+date_example.loc[complete, &quot;RESULT_DTC&quot;] = pd.to_datetime(
+    date_example.loc[complete, &quot;RESULT_DATE&quot;],
+    errors=&quot;coerce&quot;
+).dt.strftime(&quot;%Y-%m-%d&quot;)
+</code></pre>
+<p>These snippets demonstrate a complete-date path only. Production code must handle partial dates, invalid values, time components and source-specific conventions explicitly.</p></div></details><details class="module-section" id="controlled-terminology-and-value-level-checks"><summary><span class="module-topic-title">Controlled terminology and value-level checks</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>Controlled terminology standardises values where required. Apply the correct terminology version and distinguish between collected text, standardised text and decoded values. Do not replace an unexpected value silently.</p>
+<ul>
+<li>Check values against the applicable codelist.</li>
+<li>Preserve source values where required.</li>
+<li>Record mappings and exceptions.</li>
+<li>Confirm variable lengths and types against metadata.</li>
+<li>Review terminology version and sponsor conventions.</li>
+</ul></div></details><details class="module-section" id="sdtm-validation-and-traceability"><summary><span class="module-topic-title">SDTM validation and traceability</span><span class="module-topic-toggle" aria-hidden="true"></span></summary><div class="module-section-content"><p>Validate domain structure, variable attributes, identifiers, required variables, relationships and terminology. Review findings rather than assuming every finding is an error or every warning can be ignored.</p>
+<p>A useful programming checklist includes:</p>
+<ul>
+<li>Correct domain and dataset labels.</li>
+<li>Required identifiers populated consistently.</li>
+<li>Correct record grain and sequence variables.</li>
+<li>Variable names, types and lengths aligned with metadata.</li>
+<li>Date and terminology rules applied consistently.</li>
+<li>Source-to-target mapping documented and traceable.</li>
+<li>Validation findings reviewed and dispositioned.</li>
+</ul></div></details></div></div></div></main><footer><div class="wrap footer-inner">© 2026 BiostatTools · Independent open-source initiative</div></footer></body></html>
