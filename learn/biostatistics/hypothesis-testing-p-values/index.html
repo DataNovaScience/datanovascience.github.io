@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Hypothesis Testing and P-values"><title>Hypothesis Testing and P-values | BiostatTools</title><link rel="icon" type="image/svg+xml" href="/assets/ASSET0002_favicon.svg"><link rel="stylesheet" href="/css/style.css"><style>.style-ST-H1{font-family:Aptos Display,sans-serif;font-size:40.00px;font-weight:700;color:#173957;text-align:left}
+.style-ST-H2{font-family:Aptos Display,sans-serif;font-size:29.33px;font-weight:700;color:#173957;text-align:left}
+.style-ST-H3{font-family:Aptos,sans-serif;font-size:22.67px;font-weight:700;color:#147D80;text-align:left}
+.style-ST-BODY{font-family:Aptos,sans-serif;font-size:16.00px;color:#52616B;text-align:left}
+.style-ST-EMPHASIS{font-family:Aptos,sans-serif;font-size:16.00px;font-weight:700;color:#147D80;background-color:#E8F4F3;text-align:left}
+.style-ST-CAPTION{font-family:Aptos,sans-serif;font-size:13.33px;font-style:italic;color:#64748B;text-align:center}
+.style-ST-CODE{font-family:Consolas,sans-serif;font-size:13.33px;color:#E2E8F0;background-color:#173957;text-align:left}
+.style-ST-QUOTE{font-family:Aptos,sans-serif;font-size:16.00px;font-style:italic;color:#52616B;background-color:#F1F5F9;text-align:left}
+.style-ST-LABEL{font-family:Aptos,sans-serif;font-size:12.00px;font-weight:700;color:#147D80;text-align:left}
+/* Standard Markdown callouts */
+.callout{margin:1.25rem 0;padding:1rem 1.15rem;border-left:4px solid;border-radius:8px}.callout>p:first-child{margin-top:0}.callout>p:last-child,.callout>ul:last-child{margin-bottom:0}.callout ul{margin:.45rem 0 .25rem;padding-left:1.5rem}.callout li{margin:.3rem 0}.callout p{line-height:1.6}.callout-validation{border-color:#16845b;background:#effaf4}.callout-warning{border-color:#c88719;background:#fff8e8}.callout-note{border-color:#2878b9;background:#eff6ff}
+/* Expandable learning modules */
+.module-accordion{margin:1.25rem 0}.module-section{border:1px solid #dce5ec;border-radius:10px;margin:10px 0;background:#fff;scroll-margin-top:90px}.module-section>summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:700;color:#173957;font-size:1.05rem}.module-section>summary::-webkit-details-marker{display:none}.module-section>summary:after{content:;float:right;font-size:1.2rem;color:#147d80}.module-section[open]>summary:after{content:"-"}.module-section[open]>summary{border-bottom:1px solid #e6edf2}.module-section>*:not(summary){margin-left:20px;margin-right:20px}.module-section>p:first-of-type,.module-section>h3:first-of-type{margin-top:18px}.module-section>:last-child{margin-bottom:20px}.module-preamble{margin:18px 0}.module-accordion h1{margin-bottom:22px}.module-section table{margin:14px 0}.module-section img{display:block;width:100%;max-width:900px;height:auto;margin:18px auto 8px;border-radius:12px}.module-section p:has(> img){margin-top:18px;margin-bottom:4px}.module-section p:has(> img)+p em{display:block;text-align:center;color:#64748b;font-size:.9rem;margin:0 auto 18px}
+.person-profile{margin:2.5rem 0}.person-profile h2{margin:0 0 1.25rem;color:#173957}.profile-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}.profile-badge{margin:.4rem 0 1.25rem}.profile-link{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:.55rem;border:1px solid #dce5ec;border-radius:8px;color:#173957;text-decoration:none}.social-icon{width:1.15rem;height:1.15rem;display:block;flex:none}.profile-link:hover{border-color:#147d80;color:#147d80}.content-layout{display:flex;flex-direction:var(--layout-direction,row);gap:24px;align-items:flex-start;margin:1.5rem 0}.content-layout>.layout-item{flex:1;min-width:0}.content-layout.layout-left>.layout-item:first-child{flex:0 0 40%}.content-layout.layout-left>.layout-item:last-child{flex:1}.content-layout.layout-left .media-figure{margin:0}.content-layout.layout-left .media-figure img{width:100%!important;max-width:100%}.media-figure img{display:block;max-width:100%;height:auto}.content-layout .image-left,.content-layout .image-right{margin:0}.content-block{margin:1.4rem 0}.image-center{text-align:center;margin:1.5rem auto}.image-center img{display:block;margin:auto}.image-left,.image-right{display:flex;gap:24px;align-items:flex-start}.image-left img,.image-right img{max-width:45%;height:auto}.image-right{flex-direction:row-reverse}.image-wide img{width:100%;height:auto}.image-thumb img{max-width:180px}.image-stack img{display:block;margin:auto}figcaption{font-size:.85rem;color:#64748b;margin-top:.5rem}.badge{display:inline-block;padding:4px 10px;border-radius:20px;background:#e8f4f3;color:#147d80;font-size:.75rem;font-weight:700}.page-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.page-card{border:1px solid #dce5ec;border-radius:14px;padding:22px;background:#fff}.page-card h2,.page-card h3{margin-top:0}.page-link-list{list-style:none;margin:1rem 0;padding:0;display:flex;flex-direction:column;gap:12px}.page-link-item{margin:0;padding:0}.page-link-item a{display:inline-block;color:#173957;text-decoration:none;font-weight:600;font-size:1.05rem;padding:4px 0}.page-link-item a:hover{text-decoration:underline;color:#147d80}@media(max-width:720px){.content-layout{display:block}.image-left,.image-right{display:block}.image-left img,.image-right img{max-width:100%;margin-bottom:14px}}</style><script src="/js/main.js" defer></script></head><body><header class="site-header"><nav class="wrap nav-shell" aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/ASSET0001_biostattools-logo.svg" alt="BiostatTools"></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="/about/">About</a><a href="/biostatistics/">Biostatistics</a><a href="/programming/">Programming</a><a href="/tools/">Tools</a><a href="/resources/">Resources</a></div></nav></header><main class="wrap section"><div class="style-ST-BODY"><div class="module-accordion"><div class="module-preamble"><h1>Hypothesis Testing and P-values</h1></div><details class="module-section" id="learning-objectives"><summary>Learning objectives</summary><p>By the end of this module, you should be able to:</p>
+<ul>
+<li>Explain null and alternative hypotheses.</li>
+<li>Understand what a p-value measures and what it does not measure.</li>
+<li>Interpret a p-value against a prespecified significance level.</li>
+<li>Distinguish statistical significance from clinical importance.</li>
+<li>Explain Type I error, Type II error and statistical power.</li>
+<li>Recognise common testing and reporting checks.</li>
+</ul></details><details class="module-section" id="what-is-hypothesis-testing"><summary>What is hypothesis testing?</summary><p><img src="/assets/IMG_BIO005_hypothesis.svg" alt="Diagram showing the main steps in hypothesis testing"></p>
+<p>Hypothesis testing is a framework for evaluating data against a prespecified statistical claim.</p>
+<p>The <strong>null hypothesis (H0)</strong> commonly represents no difference, no association or a specified reference condition.</p>
+<p>The <strong>alternative hypothesis (H1 or Ha)</strong> represents the difference or association being investigated.</p>
+<p>For example, when comparing a mean endpoint between two treatment groups:</p>
+<ul>
+<li>H0: the population mean difference is zero.</li>
+<li>H1: the population mean difference is not zero.</li>
+</ul>
+<p>The exact hypotheses depend on the endpoint, estimand, design and analysis plan. A statistical test combines the observed data with assumptions and a test statistic to assess how compatible the data are with H0.</p></details><details class="module-section" id="what-is-a-p-value"><summary>What is a p-value?</summary><p>A <strong>p-value</strong> is the probability, assuming the null hypothesis and the statistical model assumptions are true, of obtaining a test statistic at least as extreme as the one observed, in the direction(s) defined by the test.</p>
+<p>A smaller p-value indicates that the observed data would be less compatible with the null model under those assumptions.</p>
+<p>A p-value is <strong>not</strong>:</p>
+<ul>
+<li>The probability that the null hypothesis is true.</li>
+<li>The probability that the result happened by chance.</li>
+<li>The size or clinical importance of the treatment effect.</li>
+<li>The probability that the study conclusion is wrong.</li>
+</ul>
+<p>Always interpret the p-value alongside the estimated effect, confidence interval, study design and analysis assumptions.</p></details><details class="module-section" id="significance-level-and-statistical-significance"><summary>Significance level and statistical significance</summary><p>The <strong>significance level</strong>, often written as alpha (α), is the threshold specified for a statistical decision. A common two-sided level is 0.05, but the protocol and SAP may specify another value or an adjustment for multiple testing.</p>
+<p>If the p-value is at or below the prespecified threshold, the result is commonly described as statistically significant under that testing procedure. If it is above the threshold, the result is not statistically significant.</p>
+<p>A non-significant result does not prove that there is no effect. It may reflect a small effect, limited sample size, high variability or other factors.</p>
+<p>Do not choose the significance threshold after seeing the results.</p></details><details class="module-section" id="one-sided-and-two-sided-tests"><summary>One-sided and two-sided tests</summary><p>A <strong>two-sided test</strong> evaluates departures in either direction from the null value.</p>
+<p>A <strong>one-sided test</strong> evaluates departures in one prespecified direction.</p>
+<p>The choice must be justified and prespecified in the protocol/SAP. It should not be selected after examining the observed treatment difference.</p>
+<p>The test direction, null value, alpha level, multiplicity strategy and analysis population should be consistent across the protocol, SAP, programming specifications and reported output.</p></details><details class="module-section" id="type-i-error-type-ii-error-and-power"><summary>Type I error, Type II error and power</summary><p><strong>Type I error (α):</strong> Rejecting a true null hypothesis. The significance level controls the probability of this error under the assumptions of the testing procedure.</p>
+<p><strong>Type II error (β):</strong> Failing to reject a false null hypothesis.</p>
+<p><strong>Power:</strong> The probability of rejecting the null hypothesis when a specified alternative is true. In a simple setting, power = 1 − β.</p>
+<p>Power depends on factors such as sample size, variability, effect size, significance level and study design.</p>
+<p>A study with low power may fail to detect an effect that exists. A statistically significant result does not automatically imply that the effect is clinically meaningful.</p></details><details class="module-section" id="reading-p-values-in-clinical-trial-tables"><summary>Reading p-values in clinical-trial tables</summary><p>A result table may present the treatment estimate, confidence interval and p-value together.</p>
+<table>
+<thead>
+<tr>
+  <th>Treatment contrast</th>
+  <th>Estimate</th>
+  <th>95% CI</th>
+  <th>p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Treatment A − Placebo</td>
+  <td>−5.0</td>
+  <td>(−8.2, −1.8)</td>
+  <td>0.003</td>
+</tr>
+</tbody>
+</table>
+<p><em>Illustrative values only.</em></p>
+<p>Interpret the result in context:</p>
+<ul>
+<li>The estimate describes the direction and magnitude of the contrast.</li>
+<li>The CI describes uncertainty and precision.</li>
+<li>The p-value summarises compatibility with the null hypothesis under the specified test.</li>
+<li>Clinical relevance requires clinical context, not only a threshold comparison.</li>
+</ul>
+<p>For multiple endpoints, visits, doses or interim looks, multiplicity control may be required. Follow the SAP.</p></details><details class="module-section" id="validation-common-errors-and-knowledge-check"><summary>Validation, common errors and knowledge check</summary><aside class="callout callout-validation"><p></p>
+<ul>
+<li>✔ Confirm the endpoint, contrast, null value and analysis population.</li>
+<li>✔ Confirm the test method and one-sided/two-sided specification.</li>
+<li>✔ Confirm the prespecified alpha and multiplicity adjustment.</li>
+<li>✔ Independently verify the test statistic and p-value where feasible.</li>
+<li>✔ Check that the p-value is within the valid range from 0 to 1.</li>
+<li>✔ Verify display rules, decimal places and small-p-value conventions.</li>
+<li>✔ Reconcile the reported p-value with the estimate and CI using the specified method.</li>
+</ul>
+</aside>
+<p><strong>Common interpretation errors</strong></p>
+<ul>
+<li>Calling a p-value the probability that H0 is true.</li>
+<li>Treating p &gt; 0.05 as proof of no effect.</li>
+<li>Treating statistical significance as proof of clinical importance.</li>
+<li>Selecting one-sided or two-sided testing after looking at the results.</li>
+<li>Ignoring multiplicity or analysis assumptions.</li>
+</ul>
+<p><strong>Knowledge check</strong></p>
+<ol>
+<li>What does a p-value quantify?</li>
+<li>Does p = 0.03 mean there is a 3% probability that H0 is true?</li>
+<li>What is a Type I error?</li>
+<li>What is power when β = 0.20?</li>
+<li>Does p = 0.08 prove that treatments are equivalent?</li>
+</ol>
+<p><strong>Answers:</strong> extremeness of data under H0 and model assumptions; no; rejecting a true H0; 80%; no.</p>
+<p>Use the protocol, SAP and approved specifications for study-specific decisions.</p></details></div></div></main><footer><div class="wrap footer-inner">© 2026 BiostatTools · Independent open-source initiative</div></footer></body></html>

@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Baseline, Change from Baseline and Percentage Change"><title>Baseline, Change from Baseline and Percentage Change | BiostatTools</title><link rel="icon" type="image/svg+xml" href="/assets/ASSET0002_favicon.svg"><link rel="stylesheet" href="/css/style.css"><style>.style-ST-H1{font-family:Aptos Display,sans-serif;font-size:40.00px;font-weight:700;color:#173957;text-align:left}
+.style-ST-H2{font-family:Aptos Display,sans-serif;font-size:29.33px;font-weight:700;color:#173957;text-align:left}
+.style-ST-H3{font-family:Aptos,sans-serif;font-size:22.67px;font-weight:700;color:#147D80;text-align:left}
+.style-ST-BODY{font-family:Aptos,sans-serif;font-size:16.00px;color:#52616B;text-align:left}
+.style-ST-EMPHASIS{font-family:Aptos,sans-serif;font-size:16.00px;font-weight:700;color:#147D80;background-color:#E8F4F3;text-align:left}
+.style-ST-CAPTION{font-family:Aptos,sans-serif;font-size:13.33px;font-style:italic;color:#64748B;text-align:center}
+.style-ST-CODE{font-family:Consolas,sans-serif;font-size:13.33px;color:#E2E8F0;background-color:#173957;text-align:left}
+.style-ST-QUOTE{font-family:Aptos,sans-serif;font-size:16.00px;font-style:italic;color:#52616B;background-color:#F1F5F9;text-align:left}
+.style-ST-LABEL{font-family:Aptos,sans-serif;font-size:12.00px;font-weight:700;color:#147D80;text-align:left}
+/* Standard Markdown callouts */
+.callout{margin:1.25rem 0;padding:1rem 1.15rem;border-left:4px solid;border-radius:8px}.callout>p:first-child{margin-top:0}.callout>p:last-child,.callout>ul:last-child{margin-bottom:0}.callout ul{margin:.45rem 0 .25rem;padding-left:1.5rem}.callout li{margin:.3rem 0}.callout p{line-height:1.6}.callout-validation{border-color:#16845b;background:#effaf4}.callout-warning{border-color:#c88719;background:#fff8e8}.callout-note{border-color:#2878b9;background:#eff6ff}
+/* Expandable learning modules */
+.module-accordion{margin:1.25rem 0}.module-section{border:1px solid #dce5ec;border-radius:10px;margin:10px 0;background:#fff;scroll-margin-top:90px}.module-section>summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:700;color:#173957;font-size:1.05rem}.module-section>summary::-webkit-details-marker{display:none}.module-section>summary:after{content:;float:right;font-size:1.2rem;color:#147d80}.module-section[open]>summary:after{content:"-"}.module-section[open]>summary{border-bottom:1px solid #e6edf2}.module-section>*:not(summary){margin-left:20px;margin-right:20px}.module-section>p:first-of-type,.module-section>h3:first-of-type{margin-top:18px}.module-section>:last-child{margin-bottom:20px}.module-preamble{margin:18px 0}.module-accordion h1{margin-bottom:22px}.module-section table{margin:14px 0}.module-section img{display:block;width:100%;max-width:900px;height:auto;margin:18px auto 8px;border-radius:12px}.module-section p:has(> img){margin-top:18px;margin-bottom:4px}.module-section p:has(> img)+p em{display:block;text-align:center;color:#64748b;font-size:.9rem;margin:0 auto 18px}
+.person-profile{margin:2.5rem 0}.person-profile h2{margin:0 0 1.25rem;color:#173957}.profile-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}.profile-badge{margin:.4rem 0 1.25rem}.profile-link{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:.55rem;border:1px solid #dce5ec;border-radius:8px;color:#173957;text-decoration:none}.social-icon{width:1.15rem;height:1.15rem;display:block;flex:none}.profile-link:hover{border-color:#147d80;color:#147d80}.content-layout{display:flex;flex-direction:var(--layout-direction,row);gap:24px;align-items:flex-start;margin:1.5rem 0}.content-layout>.layout-item{flex:1;min-width:0}.content-layout.layout-left>.layout-item:first-child{flex:0 0 40%}.content-layout.layout-left>.layout-item:last-child{flex:1}.content-layout.layout-left .media-figure{margin:0}.content-layout.layout-left .media-figure img{width:100%!important;max-width:100%}.media-figure img{display:block;max-width:100%;height:auto}.content-layout .image-left,.content-layout .image-right{margin:0}.content-block{margin:1.4rem 0}.image-center{text-align:center;margin:1.5rem auto}.image-center img{display:block;margin:auto}.image-left,.image-right{display:flex;gap:24px;align-items:flex-start}.image-left img,.image-right img{max-width:45%;height:auto}.image-right{flex-direction:row-reverse}.image-wide img{width:100%;height:auto}.image-thumb img{max-width:180px}.image-stack img{display:block;margin:auto}figcaption{font-size:.85rem;color:#64748b;margin-top:.5rem}.badge{display:inline-block;padding:4px 10px;border-radius:20px;background:#e8f4f3;color:#147d80;font-size:.75rem;font-weight:700}.page-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.page-card{border:1px solid #dce5ec;border-radius:14px;padding:22px;background:#fff}.page-card h2,.page-card h3{margin-top:0}.page-link-list{list-style:none;margin:1rem 0;padding:0;display:flex;flex-direction:column;gap:12px}.page-link-item{margin:0;padding:0}.page-link-item a{display:inline-block;color:#173957;text-decoration:none;font-weight:600;font-size:1.05rem;padding:4px 0}.page-link-item a:hover{text-decoration:underline;color:#147d80}@media(max-width:720px){.content-layout{display:block}.image-left,.image-right{display:block}.image-left img,.image-right img{max-width:100%;margin-bottom:14px}}</style><script src="/js/main.js" defer></script></head><body><header class="site-header"><nav class="wrap nav-shell" aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/ASSET0001_biostattools-logo.svg" alt="BiostatTools"></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="/about/">About</a><a href="/biostatistics/">Biostatistics</a><a href="/programming/">Programming</a><a href="/tools/">Tools</a><a href="/resources/">Resources</a></div></nav></header><main class="wrap section"><div class="style-ST-BODY"><div class="module-accordion"><div class="module-preamble"><h1>Baseline, Change from Baseline and Percentage Change</h1></div><details class="module-section" id="learning-objectives"><summary>Learning objectives</summary><p>By the end of this module, you should be able to:</p>
+<ul>
+<li>Explain what baseline means and why it is important.</li>
+<li>Distinguish baseline, post-baseline, change from baseline (CHG/CFB) and percentage change (PCHG).</li>
+<li>Calculate and interpret absolute and percentage changes.</li>
+<li>Understand how baseline selection and missing values affect derived results.</li>
+<li>Read common baseline and change-from-baseline table layouts.</li>
+<li>Independently validate derived values and summary statistics.</li>
+</ul></details><details class="module-section" id="what-is-baseline"><summary>What is baseline?</summary><p><strong>Baseline</strong> is the reference measurement used to describe a participant's status before the intervention or at the protocol-defined starting point.</p>
+<p>For a laboratory endpoint, baseline might be the last non-missing measurement before the first dose. However, that is only a common example: the protocol and Statistical Analysis Plan (SAP) define the actual baseline rule.</p>
+<p>Why baseline matters:</p>
+<ul>
+<li>It provides a reference point for evaluating subsequent measurements.</li>
+<li>It helps describe how treatment groups compare before treatment.</li>
+<li>It is used to derive change-from-baseline endpoints.</li>
+<li>An incorrect baseline can affect every downstream change value.</li>
+</ul>
+<p><strong>Example:</strong> A participant has a baseline systolic blood pressure of 140 mmHg and a Week 4 value of 132 mmHg. The Week 4 value is interpreted relative to the baseline value of 140 mmHg.</p></details><details class="module-section" id="change-from-baseline-chg-cfb"><summary>Change from baseline (CHG / CFB)</summary><p><img src="/assets/IMG_BIO003_baseline-change.svg" alt="Diagram showing baseline, post-baseline value, absolute change and percentage change"></p>
+<p><strong>Change from Baseline (CHG or CFB)</strong> is the absolute difference between a post-baseline value and the selected baseline value.</p>
+<p><strong>Formula</strong></p>
+<p><code>CHG = Post-baseline value − Baseline value</code></p>
+<p><strong>Example</strong></p>
+<table>
+<thead>
+<tr>
+  <th>Measurement</th>
+  <th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Baseline</td>
+  <td>140 mmHg</td>
+</tr>
+<tr>
+  <td>Week 4</td>
+  <td>132 mmHg</td>
+</tr>
+<tr>
+  <td>CHG at Week 4</td>
+  <td>132 − 140 = −8 mmHg</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation:</strong> The value decreased by 8 mmHg from baseline. A negative change is not automatically good or bad; its clinical meaning depends on the endpoint.</p>
+<p>A positive CHG means the measured value increased. A zero CHG means there was no numerical change.</p></details><details class="module-section" id="percentage-change-from-baseline-pchg"><summary>Percentage change from baseline (PCHG)</summary><p><strong>Percentage Change from Baseline (PCHG)</strong> expresses the absolute change relative to the baseline value.</p>
+<p><strong>Formula</strong></p>
+<p><code>PCHG = [(Post-baseline value − Baseline value) ÷ Baseline value] × 100</code></p>
+<p>Using the previous example:</p>
+<p><code>PCHG = [(132 − 140) ÷ 140] × 100 = −5.7%</code></p>
+<p><strong>Interpretation:</strong> The measurement decreased by approximately 5.7% relative to baseline.</p>
+<p>PCHG and CHG answer different questions:</p>
+<ul>
+<li>CHG reports the absolute difference in the original unit.</li>
+<li>PCHG reports the relative difference as a percentage.</li>
+</ul>
+<p>PCHG requires special attention when baseline is zero or close to zero. Division by zero is undefined, and a very small baseline can produce an unstable or extreme percentage. Follow the SAP and programming specifications for these cases.</p></details><details class="module-section" id="how-to-interpret-baseline-and-change-summaries"><summary>How to interpret baseline and change summaries</summary><p>A clinical-trial table may show baseline, post-baseline and change summaries by visit and treatment group.</p>
+<table>
+<thead>
+<tr>
+  <th>Parameter</th>
+  <th>Statistic</th>
+  <th>Treatment A</th>
+  <th>Treatment B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Baseline value</td>
+  <td>Mean (SD)</td>
+  <td>140.2 (12.1)</td>
+  <td>139.8 (11.7)</td>
+</tr>
+<tr>
+  <td>Week 4 value</td>
+  <td>Mean (SD)</td>
+  <td>132.4 (11.5)</td>
+  <td>137.6 (12.0)</td>
+</tr>
+<tr>
+  <td>Week 4 CHG</td>
+  <td>Mean (SD)</td>
+  <td>−7.8 (6.2)</td>
+  <td>−2.2 (5.8)</td>
+</tr>
+<tr>
+  <td>Week 4 PCHG</td>
+  <td>Mean (SD)</td>
+  <td>−5.4 (4.3)</td>
+  <td>−1.5 (4.1)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Illustrative values only; not from an actual clinical study.</em></p>
+<p>When reading this table:</p>
+<ul>
+<li>Confirm which value is baseline and which visit is post-baseline.</li>
+<li>Read the sign of CHG and PCHG carefully.</li>
+<li>Check the unit for CHG and the percentage unit for PCHG.</li>
+<li>Do not conclude treatment efficacy from descriptive summaries alone.</li>
+<li>Consider the analysis population, missing data and the SAP-defined method.</li>
+</ul></details><details class="module-section" id="baseline-selection-visits-and-missing-data"><summary>Baseline selection, visits and missing data</summary><p>Derived change values depend on the records selected for baseline and post-baseline.</p>
+<p>Important questions include:</p>
+<ul>
+<li>Is baseline defined as the last non-missing pre-treatment value, or by another rule?</li>
+<li>Which analysis visit or visit window is used?</li>
+<li>What happens when baseline is missing?</li>
+<li>What happens when the post-baseline value is missing?</li>
+<li>Are unscheduled visits included, excluded or mapped according to a specified rule?</li>
+<li>Are duplicate records or multiple measurements handled using a defined selection rule?</li>
+</ul>
+<p>Do not assume a universal baseline algorithm. The protocol, SAP, table shells and programming specifications govern the study-specific approach.</p></details><details class="module-section" id="validation-and-programming-checks"><summary>Validation and programming checks</summary><p>Perform checks at both participant-record level and summary-table level.</p>
+<aside class="callout callout-validation"><p></p>
+<ul>
+<li>✔ Independently recalculate CHG as post-baseline minus baseline.</li>
+<li>✔ Independently recalculate PCHG using the specified baseline denominator.</li>
+<li>✔ Confirm that the selected baseline record follows the SAP.</li>
+<li>✔ Check visit, treatment, population and analysis-record selection.</li>
+<li>✔ Check missing baseline and post-baseline handling.</li>
+<li>✔ Check zero or near-zero baseline values.</li>
+<li>✔ Verify units, signs, decimal places and rounding.</li>
+<li>✔ Reconcile summary N and descriptive statistics to eligible derived records.</li>
+</ul>
+</aside>
+<p>Programming implementation should follow the same derivation rules in SAS, R or Python. Keep derivation logic traceable and compare independently calculated results against the analysis dataset and final TLF.</p></details><details class="module-section" id="knowledge-check-and-further-reading"><summary>Knowledge check and further reading</summary><p><strong>Knowledge check</strong></p>
+<ol>
+<li>Baseline is 125 and Week 8 is 118. What is CHG?</li>
+<li>Using the same values, what is PCHG to one decimal place?</li>
+<li>Does a negative CHG always mean clinical improvement?</li>
+<li>Why can PCHG be problematic when baseline is zero?</li>
+<li>Which study document defines the baseline selection rule?</li>
+</ol>
+<p><strong>Answers:</strong> −7; −5.6%; no; division by zero is undefined; the study-specific SAP/protocol and approved specifications.</p>
+<p>For actual studies, follow the protocol, SAP, table shells and programming specifications. Introductory examples do not replace study-specific derivation rules.</p></details></div></div></main><footer><div class="wrap footer-inner">© 2026 BiostatTools · Independent open-source initiative</div></footer></body></html>

@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Standard Error and Confidence Intervals"><title>Standard Error and Confidence Intervals | BiostatTools</title><link rel="icon" type="image/svg+xml" href="/assets/ASSET0002_favicon.svg"><link rel="stylesheet" href="/css/style.css"><style>.style-ST-H1{font-family:Aptos Display,sans-serif;font-size:40.00px;font-weight:700;color:#173957;text-align:left}
+.style-ST-H2{font-family:Aptos Display,sans-serif;font-size:29.33px;font-weight:700;color:#173957;text-align:left}
+.style-ST-H3{font-family:Aptos,sans-serif;font-size:22.67px;font-weight:700;color:#147D80;text-align:left}
+.style-ST-BODY{font-family:Aptos,sans-serif;font-size:16.00px;color:#52616B;text-align:left}
+.style-ST-EMPHASIS{font-family:Aptos,sans-serif;font-size:16.00px;font-weight:700;color:#147D80;background-color:#E8F4F3;text-align:left}
+.style-ST-CAPTION{font-family:Aptos,sans-serif;font-size:13.33px;font-style:italic;color:#64748B;text-align:center}
+.style-ST-CODE{font-family:Consolas,sans-serif;font-size:13.33px;color:#E2E8F0;background-color:#173957;text-align:left}
+.style-ST-QUOTE{font-family:Aptos,sans-serif;font-size:16.00px;font-style:italic;color:#52616B;background-color:#F1F5F9;text-align:left}
+.style-ST-LABEL{font-family:Aptos,sans-serif;font-size:12.00px;font-weight:700;color:#147D80;text-align:left}
+/* Standard Markdown callouts */
+.callout{margin:1.25rem 0;padding:1rem 1.15rem;border-left:4px solid;border-radius:8px}.callout>p:first-child{margin-top:0}.callout>p:last-child,.callout>ul:last-child{margin-bottom:0}.callout ul{margin:.45rem 0 .25rem;padding-left:1.5rem}.callout li{margin:.3rem 0}.callout p{line-height:1.6}.callout-validation{border-color:#16845b;background:#effaf4}.callout-warning{border-color:#c88719;background:#fff8e8}.callout-note{border-color:#2878b9;background:#eff6ff}
+/* Expandable learning modules */
+.module-accordion{margin:1.25rem 0}.module-section{border:1px solid #dce5ec;border-radius:10px;margin:10px 0;background:#fff;scroll-margin-top:90px}.module-section>summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:700;color:#173957;font-size:1.05rem}.module-section>summary::-webkit-details-marker{display:none}.module-section>summary:after{content:;float:right;font-size:1.2rem;color:#147d80}.module-section[open]>summary:after{content:"-"}.module-section[open]>summary{border-bottom:1px solid #e6edf2}.module-section>*:not(summary){margin-left:20px;margin-right:20px}.module-section>p:first-of-type,.module-section>h3:first-of-type{margin-top:18px}.module-section>:last-child{margin-bottom:20px}.module-preamble{margin:18px 0}.module-accordion h1{margin-bottom:22px}.module-section table{margin:14px 0}.module-section img{display:block;width:100%;max-width:900px;height:auto;margin:18px auto 8px;border-radius:12px}.module-section p:has(> img){margin-top:18px;margin-bottom:4px}.module-section p:has(> img)+p em{display:block;text-align:center;color:#64748b;font-size:.9rem;margin:0 auto 18px}
+.person-profile{margin:2.5rem 0}.person-profile h2{margin:0 0 1.25rem;color:#173957}.profile-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}.profile-badge{margin:.4rem 0 1.25rem}.profile-link{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:.55rem;border:1px solid #dce5ec;border-radius:8px;color:#173957;text-decoration:none}.social-icon{width:1.15rem;height:1.15rem;display:block;flex:none}.profile-link:hover{border-color:#147d80;color:#147d80}.content-layout{display:flex;flex-direction:var(--layout-direction,row);gap:24px;align-items:flex-start;margin:1.5rem 0}.content-layout>.layout-item{flex:1;min-width:0}.content-layout.layout-left>.layout-item:first-child{flex:0 0 40%}.content-layout.layout-left>.layout-item:last-child{flex:1}.content-layout.layout-left .media-figure{margin:0}.content-layout.layout-left .media-figure img{width:100%!important;max-width:100%}.media-figure img{display:block;max-width:100%;height:auto}.content-layout .image-left,.content-layout .image-right{margin:0}.content-block{margin:1.4rem 0}.image-center{text-align:center;margin:1.5rem auto}.image-center img{display:block;margin:auto}.image-left,.image-right{display:flex;gap:24px;align-items:flex-start}.image-left img,.image-right img{max-width:45%;height:auto}.image-right{flex-direction:row-reverse}.image-wide img{width:100%;height:auto}.image-thumb img{max-width:180px}.image-stack img{display:block;margin:auto}figcaption{font-size:.85rem;color:#64748b;margin-top:.5rem}.badge{display:inline-block;padding:4px 10px;border-radius:20px;background:#e8f4f3;color:#147d80;font-size:.75rem;font-weight:700}.page-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.page-card{border:1px solid #dce5ec;border-radius:14px;padding:22px;background:#fff}.page-card h2,.page-card h3{margin-top:0}.page-link-list{list-style:none;margin:1rem 0;padding:0;display:flex;flex-direction:column;gap:12px}.page-link-item{margin:0;padding:0}.page-link-item a{display:inline-block;color:#173957;text-decoration:none;font-weight:600;font-size:1.05rem;padding:4px 0}.page-link-item a:hover{text-decoration:underline;color:#147d80}@media(max-width:720px){.content-layout{display:block}.image-left,.image-right{display:block}.image-left img,.image-right img{max-width:100%;margin-bottom:14px}}</style><script src="/js/main.js" defer></script></head><body><header class="site-header"><nav class="wrap nav-shell" aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/ASSET0001_biostattools-logo.svg" alt="BiostatTools"></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="/about/">About</a><a href="/biostatistics/">Biostatistics</a><a href="/programming/">Programming</a><a href="/tools/">Tools</a><a href="/resources/">Resources</a></div></nav></header><main class="wrap section"><div class="style-ST-BODY"><div class="module-accordion"><div class="module-preamble"><h1>Standard Error and Confidence Intervals</h1></div><details class="module-section" id="learning-objectives"><summary>Learning objectives</summary><p>By the end of this module, you should be able to:</p>
+<ul>
+<li>Distinguish standard deviation (SD) from standard error (SE).</li>
+<li>Explain why estimates from samples have uncertainty.</li>
+<li>Understand the meaning of a confidence interval (CI).</li>
+<li>Interpret a 95% CI in a clinical-trial result.</li>
+<li>Recognise how sample size and variability affect precision.</li>
+<li>Validate confidence intervals and their presentation.</li>
+</ul></details><details class="module-section" id="why-do-estimates-have-uncertainty"><summary>Why do estimates have uncertainty?</summary><p>A clinical trial usually studies a sample of participants rather than every person in the wider population of interest. If a different sample were selected, the calculated mean or treatment difference would generally be slightly different.</p>
+<p>A sample estimate is therefore not perfectly precise. Statistical methods quantify the uncertainty associated with that estimate.</p>
+<p>For example, a study may estimate that the mean reduction in a laboratory value is 8 units. The estimate alone does not show how precisely it has been estimated. A confidence interval provides additional information about that uncertainty.</p></details><details class="module-section" id="standard-deviation-sd-versus-standard-error-se"><summary>Standard deviation (SD) versus standard error (SE)</summary><p><strong>Standard deviation (SD)</strong> describes the spread of individual observations around their sample mean.</p>
+<p><strong>Standard error (SE)</strong> describes the sampling variability, or precision, of an estimated statistic. For a sample mean under the usual independent-observation setting:</p>
+<p><code>SE of mean = SD ÷ √N</code></p>
+<p>Example: if SD = 12 and N = 36:</p>
+<p><code>SE = 12 ÷ √36 = 12 ÷ 6 = 2</code></p>
+<p>Interpretation:</p>
+<ul>
+<li>SD = 12 describes variability among participant measurements.</li>
+<li>SE = 2 describes the estimated standard error of the sample mean.</li>
+</ul>
+<p>SD and SE are not interchangeable. Increasing N generally reduces the SE of the mean when the underlying variability remains similar; it does not necessarily reduce the variability among individual participants.</p></details><details class="module-section" id="what-is-a-confidence-interval"><summary>What is a confidence interval?</summary><p><img src="/assets/IMG_BIO004_se-ci.svg" alt="Diagram showing an estimate, standard error and confidence interval limits"></p>
+<p>A <strong>confidence interval (CI)</strong> gives a range of values calculated from sample data using a method designed to have a specified long-run coverage probability.</p>
+<p>A commonly reported interval is a <strong>95% confidence interval</strong>.</p>
+<p>A careful interpretation is: if the same sampling process and CI method were repeated many times, approximately 95% of the intervals constructed would contain the fixed population parameter.</p>
+<p>It is not strictly correct to say that there is a 95% probability that the already-calculated interval contains the fixed parameter.</p>
+<p>A CI communicates both the estimate and its precision. A narrower interval indicates greater precision under the method used; a wider interval indicates more uncertainty.</p></details><details class="module-section" id="how-is-a-confidence-interval-calculated"><summary>How is a confidence interval calculated?</summary><p>For a simple sample mean with an appropriate t-based method:</p>
+<p><code>95% CI = Mean ± t critical value × SE</code></p>
+<p>The exact critical value depends on the degrees of freedom and confidence level. Other estimates, such as proportions, medians, adjusted treatment differences or model parameters, may require different methods.</p>
+<p><strong>Illustrative example</strong></p>
+<p>Suppose the estimated mean change is −8.0, its SE is 2.0, and the applicable critical value is approximately 2.0:</p>
+<ul>
+<li>Lower limit = −8.0 − (2.0 × 2.0) = −12.0</li>
+<li>Upper limit = −8.0 + (2.0 × 2.0) = −4.0</li>
+</ul>
+<p>The illustrative 95% CI is (−12.0, −4.0).</p>
+<p>This calculation is a teaching example. Actual analyses must use the specified statistical method, model, degrees of freedom and rounding rules.</p></details><details class="module-section" id="interpreting-confidence-intervals-in-clinical-trials"><summary>Interpreting confidence intervals in clinical trials</summary><p>Consider an illustrative treatment difference in mean change:</p>
+<table>
+<thead>
+<tr>
+  <th>Estimate</th>
+  <th>Lower 95% CI</th>
+  <th>Upper 95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>−5.0</td>
+  <td>−8.2</td>
+  <td>−1.8</td>
+</tr>
+</tbody>
+</table>
+<p>The estimate is −5.0, and the interval ranges from −8.2 to −1.8.</p>
+<p>Interpretation depends on:</p>
+<ul>
+<li>What the treatment contrast represents and its direction.</li>
+<li>Whether lower or higher endpoint values are favourable.</li>
+<li>The CI method and analysis model.</li>
+<li>The clinical importance of the range of plausible effects.</li>
+<li>The prespecified hypothesis and significance level, where applicable.</li>
+</ul>
+<p>For a two-sided 95% CI for a treatment difference, exclusion of zero often corresponds to statistical significance at the 5% level when the CI and test use compatible methods. Do not apply this shortcut without checking the analysis method and estimand.</p></details><details class="module-section" id="what-affects-interval-width"><summary>What affects interval width?</summary><p>CI width is influenced by the variability of the data, sample size, confidence level and statistical method.</p>
+<ul>
+<li>Greater variability often increases SE and widens the interval.</li>
+<li>Larger sample size often reduces SE and narrows the interval.</li>
+<li>A higher confidence level generally produces a wider interval.</li>
+<li>Complex designs, clustering, repeated measurements and model adjustments affect the variance calculation.</li>
+</ul>
+<p>Precision is not the same as clinical importance. A narrow interval can estimate a small effect precisely; a wide interval may leave substantial uncertainty.</p></details><details class="module-section" id="validation-and-knowledge-check"><summary>Validation and knowledge check</summary><aside class="callout callout-validation"><p></p>
+<ul>
+<li>✔ Confirm the estimate and analysis population.</li>
+<li>✔ Confirm the CI method, confidence level and model.</li>
+<li>✔ Recalculate or independently verify the SE.</li>
+<li>✔ Check degrees of freedom and critical values where applicable.</li>
+<li>✔ Confirm lower limit is not greater than upper limit.</li>
+<li>✔ Check that the estimate and interval use consistent units and contrasts.</li>
+<li>✔ Verify rounding and table footnotes.</li>
+</ul>
+</aside>
+<p><strong>Knowledge check</strong></p>
+<ol>
+<li>What does SD describe?</li>
+<li>What does SE describe?</li>
+<li>If SD = 10 and N = 25, what is the standard error of the mean under the simple formula?</li>
+<li>What does a 95% CI mean in repeated sampling?</li>
+<li>Does a narrow CI automatically mean the treatment effect is clinically important?</li>
+</ol>
+<p><strong>Answers:</strong> individual-level spread; precision/sampling variability of an estimate; 2; approximately 95% long-run coverage; no.</p>
+<p>The SAP and programming specifications define the actual method used in a study.</p></details></div></div></main><footer><div class="wrap footer-inner">© 2026 BiostatTools · Independent open-source initiative</div></footer></body></html>

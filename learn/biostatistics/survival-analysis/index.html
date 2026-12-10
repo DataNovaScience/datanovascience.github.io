@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Survival Analysis and Time-to-Event Data"><title>Survival Analysis and Time-to-Event Data | BiostatTools</title><link rel="icon" type="image/svg+xml" href="/assets/ASSET0002_favicon.svg"><link rel="stylesheet" href="/css/style.css"><style>.style-ST-H1{font-family:Aptos Display,sans-serif;font-size:40.00px;font-weight:700;color:#173957;text-align:left}
+.style-ST-H2{font-family:Aptos Display,sans-serif;font-size:29.33px;font-weight:700;color:#173957;text-align:left}
+.style-ST-H3{font-family:Aptos,sans-serif;font-size:22.67px;font-weight:700;color:#147D80;text-align:left}
+.style-ST-BODY{font-family:Aptos,sans-serif;font-size:16.00px;color:#52616B;text-align:left}
+.style-ST-EMPHASIS{font-family:Aptos,sans-serif;font-size:16.00px;font-weight:700;color:#147D80;background-color:#E8F4F3;text-align:left}
+.style-ST-CAPTION{font-family:Aptos,sans-serif;font-size:13.33px;font-style:italic;color:#64748B;text-align:center}
+.style-ST-CODE{font-family:Consolas,sans-serif;font-size:13.33px;color:#E2E8F0;background-color:#173957;text-align:left}
+.style-ST-QUOTE{font-family:Aptos,sans-serif;font-size:16.00px;font-style:italic;color:#52616B;background-color:#F1F5F9;text-align:left}
+.style-ST-LABEL{font-family:Aptos,sans-serif;font-size:12.00px;font-weight:700;color:#147D80;text-align:left}
+/* Standard Markdown callouts */
+.callout{margin:1.25rem 0;padding:1rem 1.15rem;border-left:4px solid;border-radius:8px}.callout>p:first-child{margin-top:0}.callout>p:last-child,.callout>ul:last-child{margin-bottom:0}.callout ul{margin:.45rem 0 .25rem;padding-left:1.5rem}.callout li{margin:.3rem 0}.callout p{line-height:1.6}.callout-validation{border-color:#16845b;background:#effaf4}.callout-warning{border-color:#c88719;background:#fff8e8}.callout-note{border-color:#2878b9;background:#eff6ff}
+/* Expandable learning modules */
+.module-accordion{margin:1.25rem 0}.module-section{border:1px solid #dce5ec;border-radius:10px;margin:10px 0;background:#fff;scroll-margin-top:90px}.module-section>summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:700;color:#173957;font-size:1.05rem}.module-section>summary::-webkit-details-marker{display:none}.module-section>summary:after{content:;float:right;font-size:1.2rem;color:#147d80}.module-section[open]>summary:after{content:"-"}.module-section[open]>summary{border-bottom:1px solid #e6edf2}.module-section>*:not(summary){margin-left:20px;margin-right:20px}.module-section>p:first-of-type,.module-section>h3:first-of-type{margin-top:18px}.module-section>:last-child{margin-bottom:20px}.module-preamble{margin:18px 0}.module-accordion h1{margin-bottom:22px}.module-section table{margin:14px 0}.module-section img{display:block;width:100%;max-width:900px;height:auto;margin:18px auto 8px;border-radius:12px}.module-section p:has(> img){margin-top:18px;margin-bottom:4px}.module-section p:has(> img)+p em{display:block;text-align:center;color:#64748b;font-size:.9rem;margin:0 auto 18px}
+.person-profile{margin:2.5rem 0}.person-profile h2{margin:0 0 1.25rem;color:#173957}.profile-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}.profile-badge{margin:.4rem 0 1.25rem}.profile-link{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:.55rem;border:1px solid #dce5ec;border-radius:8px;color:#173957;text-decoration:none}.social-icon{width:1.15rem;height:1.15rem;display:block;flex:none}.profile-link:hover{border-color:#147d80;color:#147d80}.content-layout{display:flex;flex-direction:var(--layout-direction,row);gap:24px;align-items:flex-start;margin:1.5rem 0}.content-layout>.layout-item{flex:1;min-width:0}.content-layout.layout-left>.layout-item:first-child{flex:0 0 40%}.content-layout.layout-left>.layout-item:last-child{flex:1}.content-layout.layout-left .media-figure{margin:0}.content-layout.layout-left .media-figure img{width:100%!important;max-width:100%}.media-figure img{display:block;max-width:100%;height:auto}.content-layout .image-left,.content-layout .image-right{margin:0}.content-block{margin:1.4rem 0}.image-center{text-align:center;margin:1.5rem auto}.image-center img{display:block;margin:auto}.image-left,.image-right{display:flex;gap:24px;align-items:flex-start}.image-left img,.image-right img{max-width:45%;height:auto}.image-right{flex-direction:row-reverse}.image-wide img{width:100%;height:auto}.image-thumb img{max-width:180px}.image-stack img{display:block;margin:auto}figcaption{font-size:.85rem;color:#64748b;margin-top:.5rem}.badge{display:inline-block;padding:4px 10px;border-radius:20px;background:#e8f4f3;color:#147d80;font-size:.75rem;font-weight:700}.page-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.page-card{border:1px solid #dce5ec;border-radius:14px;padding:22px;background:#fff}.page-card h2,.page-card h3{margin-top:0}.page-link-list{list-style:none;margin:1rem 0;padding:0;display:flex;flex-direction:column;gap:12px}.page-link-item{margin:0;padding:0}.page-link-item a{display:inline-block;color:#173957;text-decoration:none;font-weight:600;font-size:1.05rem;padding:4px 0}.page-link-item a:hover{text-decoration:underline;color:#147d80}@media(max-width:720px){.content-layout{display:block}.image-left,.image-right{display:block}.image-left img,.image-right img{max-width:100%;margin-bottom:14px}}</style><script src="/js/main.js" defer></script></head><body><header class="site-header"><nav class="wrap nav-shell" aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/ASSET0001_biostattools-logo.svg" alt="BiostatTools"></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="/about/">About</a><a href="/biostatistics/">Biostatistics</a><a href="/programming/">Programming</a><a href="/tools/">Tools</a><a href="/resources/">Resources</a></div></nav></header><main class="wrap section"><div class="style-ST-BODY"><div class="module-accordion"><div class="module-preamble"><h1>Survival Analysis and Time-to-Event Data</h1></div><details class="module-section" id="learning-objectives"><summary>Learning objectives</summary><p>By the end of this module, you should be able to:</p>
+<ul>
+<li>Explain time-to-event data and define an event and time origin.</li>
+<li>Understand censoring and why censored observations still contribute information.</li>
+<li>Interpret a Kaplan–Meier survival curve.</li>
+<li>Explain median event time and survival probability.</li>
+<li>Understand the hazard and hazard ratio at an introductory level.</li>
+<li>Recognise the role of the log-rank test.</li>
+<li>Perform basic checks on survival-analysis outputs.</li>
+</ul></details><details class="module-section" id="what-is-time-to-event-data"><summary>What is time-to-event data?</summary><p>Time-to-event data measure the time from a defined starting point until an event of interest occurs.</p>
+<p>Examples include:</p>
+<ul>
+<li>Time from randomisation to disease progression or death.</li>
+<li>Time from treatment initiation to first occurrence of a specified event.</li>
+<li>Time from surgery to recurrence.</li>
+</ul>
+<p>A time-to-event endpoint requires clear definitions of:</p>
+<ul>
+<li><strong>Time origin:</strong> When follow-up begins.</li>
+<li><strong>Event:</strong> The outcome being observed.</li>
+<li><strong>Event date/time:</strong> When the event occurs.</li>
+<li><strong>Analysis time:</strong> The derived duration between origin and event or censoring.</li>
+</ul>
+<p>The protocol and SAP define these details. Different event definitions or time origins can produce different results.</p></details><details class="module-section" id="events-and-censoring"><summary>Events and censoring</summary><p><img src="/assets/IMG_BIO006_survival.svg" alt="Diagram showing time origin, follow-up, event and censoring"></p>
+<p>An <strong>event</strong> is the endpoint occurrence defined for the analysis.</p>
+<p>An observation is <strong>censored</strong> when the exact event time is not observed during the available follow-up, according to the analysis rules. For example, a participant may complete follow-up without the event, withdraw, or reach a data cut-off before an event is observed.</p>
+<p>Censoring does not mean the participant is removed from the analysis. The participant generally contributes information up to the censoring time.</p>
+<p>Common introductory terms:</p>
+<ul>
+<li><strong>Right censoring:</strong> The event has not been observed up to the last known follow-up time.</li>
+<li><strong>Censoring time:</strong> The time at which observation is censored.</li>
+<li><strong>At-risk population:</strong> Participants who have not yet had the event or been censored immediately before a given time.</li>
+</ul>
+<p>The assumptions and censoring rules must be appropriate for the study and specified in the SAP.</p></details><details class="module-section" id="kaplan-meier-method"><summary>Kaplan–Meier method</summary><p>The <strong>Kaplan–Meier (KM) estimator</strong> estimates the probability of remaining event-free beyond a given time, accounting for censored observations under its assumptions.</p>
+<p>The curve typically:</p>
+<ul>
+<li>Starts at 1.0 (100%) at the defined time origin.</li>
+<li>Steps down when events occur.</li>
+<li>Remains flat between event times.</li>
+<li>Uses censoring information to update the number at risk, without treating censoring as an event.</li>
+</ul>
+<p>The vertical axis may be labelled survival probability or event-free probability, depending on the endpoint definition. Always check the figure title, axis labels and footnotes.</p></details><details class="module-section" id="survival-probability-and-median-time"><summary>Survival probability and median time</summary><p><strong>Survival probability</strong> at time t is the estimated probability of remaining free of the event beyond time t, according to the endpoint definition.</p>
+<p>The <strong>median survival time</strong> is the time at which the estimated survival function reaches 0.5 (50%) or falls below it, according to the method's convention.</p>
+<p>If the KM curve never reaches 50% during observed follow-up, the median may be reported as not reached or not estimable. This is not automatically a programming error.</p>
+<p>A median is not the same as the mean follow-up time. It is also not the time by which every participant has experienced the event.</p></details><details class="module-section" id="hazard-and-hazard-ratio"><summary>Hazard and hazard ratio</summary><p>The <strong>hazard</strong> describes the instantaneous event rate among participants who are still event-free and under observation at a given time.</p>
+<p>A <strong>hazard ratio (HR)</strong> compares hazards between groups under the specified model.</p>
+<p>For a contrast defined as Treatment A versus Placebo:</p>
+<ul>
+<li>HR = 1 indicates equal hazards under the model.</li>
+<li>HR below 1 indicates a lower hazard in Treatment A relative to Placebo.</li>
+<li>HR above 1 indicates a higher hazard in Treatment A relative to Placebo.</li>
+</ul>
+<p>The interpretation depends on which group is in the numerator/reference and how the event is defined. An HR is not a ratio of probabilities and should not be described directly as a percentage change in survival probability.</p>
+<p>The proportional-hazards assumption is important for common Cox-model interpretations and must be assessed as specified.</p></details><details class="module-section" id="log-rank-test-and-clinical-trial-reporting"><summary>Log-rank test and clinical-trial reporting</summary><p>The <strong>log-rank test</strong> compares time-to-event experience between groups over follow-up under its assumptions. It is commonly reported alongside KM summaries and plots.</p>
+<p>A survival-analysis output may include:</p>
+<ul>
+<li>Number of participants analysed.</li>
+<li>Number of events and censored observations.</li>
+<li>Median time and confidence interval.</li>
+<li>KM estimates at prespecified time points.</li>
+<li>Hazard ratio and confidence interval.</li>
+<li>Log-rank p-value.</li>
+<li>Number at risk beneath the KM plot.</li>
+</ul>
+<p>Do not interpret any one measure in isolation. Consider follow-up duration, censoring patterns, event counts, the endpoint definition and the analysis plan.</p></details><details class="module-section" id="validation-and-knowledge-check"><summary>Validation and knowledge check</summary><aside class="callout callout-validation"><p></p>
+<ul>
+<li>✔ Confirm the time origin, event definition and analysis population.</li>
+<li>✔ Verify event and censoring flags against participant-level records.</li>
+<li>✔ Check derived analysis time, date arithmetic and units.</li>
+<li>✔ Confirm censoring rules and data cut-off date.</li>
+<li>✔ Reconcile numbers at risk, events and censored observations.</li>
+<li>✔ Check KM estimates are non-increasing and remain between 0 and 1.</li>
+<li>✔ Confirm median time and confidence limits follow the specified method.</li>
+<li>✔ Verify HR reference group, model, CI and log-rank test specification.</li>
+<li>✔ Check figure axes, time units, legends and footnotes.</li>
+</ul>
+</aside>
+<p><strong>Knowledge check</strong></p>
+<ol>
+<li>Does a censored participant contribute any information?</li>
+<li>What causes a Kaplan–Meier curve to step down?</li>
+<li>What does a survival probability of 0.70 at Month 12 represent?</li>
+<li>What does HR = 0.75 mean for Treatment A versus Placebo, if that is the model contrast?</li>
+<li>What does it mean if median survival is not reached?</li>
+</ol>
+<p><strong>Answers:</strong> yes, up to censoring; an event; estimated 70% remain event-free beyond Month 12; estimated hazard is 25% lower under the model; the KM curve did not reach 50% during the relevant follow-up.</p>
+<p>Study-specific interpretation must follow the protocol, SAP and approved programming specifications.</p></details></div></div></main><footer><div class="wrap footer-inner">© 2026 BiostatTools · Independent open-source initiative</div></footer></body></html>
